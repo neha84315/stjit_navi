@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Departments - STJIT NAVI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Academic Divisions</span>
+        <h1 class="fw-bold text-dark mt-2">Departments &amp; Laboratories</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Discover the specialized engineering departments at STJIT, featuring cutting-edge laboratories, dedicated faculty, and specialized academic infrastructure.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- ========================================================
+         SPECIAL SPOTLIGHT: COMPUTER SCIENCE & ENGINEERING (CSE)
+         ======================================================== -->
+    <div class="card border-primary shadow-sm rounded-4 mb-5 overflow-hidden" id="dept-CSE">
+        <div class="bg-primary text-white p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div>
+                <span class="badge bg-warning text-dark mb-1">Flagship Department</span>
+                <h2 class="fw-bold mb-1"><i class="bi bi-cpu-fill me-2"></i> Department of Computer Science &amp; Engineering</h2>
+                <p class="mb-0 text-white-50 small">Established in 1985 • Accredited &amp; Affiliated to VTU Belagavi</p>
+            </div>
+            <div class="mt-3 mt-md-0">
+                <a href="{{ url_for('explore_campus') }}" class="btn btn-warning text-dark fw-bold btn-sm">
+                    <i class="bi bi-compass me-1"></i> Locate CSE on Campus Map
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7">
+                    <h4 class="fw-bold text-dark mb-3">About the CSE Department</h4>
+                    <p class="text-secondary">
+                        The Department of Computer Science and Engineering at STJIT has been a center of excellence since its inception. 
+                        With a robust curriculum and extensive hands-on laboratory sessions, the department produces top-tier software engineers, 
+                        cloud architects, and data scientists.
+                    </p>
+                    <p class="text-secondary">
+                        The department is located in the <strong>Main Academic Block (1st Floor)</strong>, featuring spacious smart lecture halls, a specialized departmental library, and a centralized air-conditioned seminar auditorium.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-3">
+                        <div class="border rounded-3 p-3 bg-light text-center min-w-120">
+                            <span class="d-block display-6 fw-bold text-primary">6</span>
+                            <small class="text-muted text-uppercase fw-bold">Specialized Labs</small>
+                        </div>
+                        <div class="border rounded-3 p-3 bg-light text-center min-w-120">
+                            <span class="d-block display-6 fw-bold text-success">8</span>
+                            <small class="text-muted text-uppercase fw-bold">Classrooms</small>
+                        </div>
+                        <div class="border rounded-3 p-3 bg-light text-center min-w-120">
+                            <span class="d-block display-6 fw-bold text-warning">120</span>
+                            <small class="text-muted text-uppercase fw-bold">Annual Intake</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOD Desk Card -->
+                <div class="col-lg-5">
+                    <div class="p-4 bg-light rounded-4 border">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="bg-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 55px; height: 55px;">
+                                <i class="bi bi-person-workspace fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0">Dr. S. C. Hiremath</h5>
+                                <span class="badge bg-primary-subtle text-primary">Professor &amp; Head of Department</span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small mb-3">
+                            <em>"Our mission in Computer Science is to bridge foundational computational theory with disruptive industry skills in Full Stack, Cloud, and Machine Learning."</em>
+                        </p>
+                        <div class="small text-muted border-top pt-2">
+                            <div><i class="bi bi-envelope me-1"></i> hod_cse@stjit.ac.in</div>
+                            <div><i class="bi bi-geo-alt me-1"></i> Office: Room 104, 1st Floor, Main Block</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSE Laboratories Showcase -->
+            <div class="border-top pt-4">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-terminal text-primary me-2"></i> Specialized CSE Laboratories &amp; Facilities</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 h-100 shadow-sm">
+                            <h6 class="fw-bold text-primary mb-1"><i class="bi bi-code-slash me-1"></i> Advanced Computer Lab 1</h6>
+                            <p class="small text-muted mb-1">C, C++, Data Structures, and Algorithmic problem solving lab.</p>
+                            <span class="badge bg-light text-secondary border">Room 108 • 1st Floor</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 h-100 shadow-sm">
+                            <h6 class="fw-bold text-primary mb-1"><i class="bi bi-laptop me-1"></i> Systems &amp; Programming Lab</h6>
+                            <p class="small text-muted mb-1">High-performance workstations for System Software, DBMS, and Algorithms.</p>
+                            <span class="badge bg-light text-secondary border">Room 110 • 1st Floor</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 h-100 shadow-sm">
+                            <h6 class="fw-bold text-primary mb-1"><i class="bi bi-cloud me-1"></i> Cloud &amp; Web Tech Lab</h6>
+                            <p class="small text-muted mb-1">Full-stack web engineering, database architecture, and microservices.</p>
+                            <span class="badge bg-light text-secondary border">Room 112 • 1st Floor</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 h-100 shadow-sm">
+                            <h6 class="fw-bold text-primary mb-1"><i class="bi bi-hdd-network me-1"></i> Networks &amp; Security Lab</h6>
+                            <p class="small text-muted mb-1">Cisco routers, network packet sniffing, and cyber forensics setup.</p>
+                            <span class="badge bg-light text-secondary border">Room 114 • 1st Floor</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 h-100 shadow-sm">
+                            <h6 class="fw-bold text-primary mb-1"><i class="bi bi-lightbulb me-1"></i> R&amp;D Project Lab</h6>
+                            <p class="small text-muted mb-1">Dedicated mini-project and final year capstone research lab.</p>
+                            <span class="badge bg-light text-secondary border">Room 116 • 1st Floor</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-white border rounded-3 h-100 shadow-sm">
+                            <h6 class="fw-bold text-primary mb-1"><i class="bi bi-mic me-1"></i> CSE Seminar Hall</h6>
+                            <p class="small text-muted mb-1">Acoustically treated auditorium for guest lectures and tech talks.</p>
+                            <span class="badge bg-light text-secondary border">Room 120 • 1st Floor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         OTHER ENGINEERING DEPARTMENTS
+         ======================================================== -->
+    <div class="text-center mb-4">
+        <span class="section-tag">Other Academic Disciplines</span>
+        <h3 class="fw-bold text-dark">Explore Other Departments</h3>
+    </div>
+
+    <div class="row g-4">
+        {% for dept in departments %}
+        {% if dept.code != 'CSE' %}
+        <div class="col-lg-6" id="dept-{{ dept.code }}">
+            <div class="p-4 bg-white rounded-4 border h-100 shadow-sm d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="icon-box {% if dept.code in ['ISE', 'EEE'] %}amber{% else %}teal{% endif %} mb-0">
+                            <i class="bi {{ dept.icon }}"></i>
+                        </div>
+                        <div>
+                            <span class="badge bg-light text-dark border">{{ dept.code }} Department</span>
+                            <h4 class="fw-bold text-dark mb-0">{{ dept.name }}</h4>
+                        </div>
+                    </div>
+
+                    <p class="text-secondary small mb-3">
+                        {{ dept.description }}
+                    </p>
+
+                    <div class="p-3 bg-light rounded-3 small text-muted mb-3">
+                        <div><i class="bi bi-person-fill me-1"></i> <strong>HOD:</strong> {{ dept.hod_name }}</div>
+                        <div><i class="bi bi-calendar-check me-1"></i> <strong>Established:</strong> {{ dept.established_year }}</div>
+                        <div><i class="bi bi-laptop me-1"></i> <strong>Laboratories:</strong> {{ dept.total_labs }} Labs</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                    <a href="{{ url_for('courses') }}" class="btn btn-sm btn-outline-primary">
+                        View Courses
+                    </a>
+                    <a href="{{ url_for('faculty') }}?dept={{ dept.code }}" class="btn btn-sm btn-link text-decoration-none">
+                        View Faculty Members <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

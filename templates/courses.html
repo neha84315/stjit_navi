@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Courses & Admissions - STJIT NAVI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Academic Programs</span>
+        <h1 class="fw-bold text-dark mt-2">Undergraduate Engineering Courses</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Explore 4-year Bachelor of Engineering (B.E.) programs affiliated to Visvesvaraya Technological University (VTU), Belagavi.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        {% for course in courses %}
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden border">
+                <div class="card-header bg-white border-bottom p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-primary-subtle text-primary fw-bold">{{ course.degree }} Program</span>
+                        <span class="badge bg-secondary-subtle text-secondary">{{ course.duration_years }} Years / 8 Semesters</span>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-0">{{ course.course_name }}</h4>
+                </div>
+
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="border rounded-3 px-3 py-2 bg-light">
+                                <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Sanctioned Intake</small>
+                                <strong class="fs-5 text-dark">{{ course.intake }} Seats</strong>
+                            </div>
+                            <div class="border rounded-3 px-3 py-2 bg-light">
+                                <small class="text-muted d-block text-uppercase" style="font-size: 0.7rem;">Department</small>
+                                <strong class="fs-6 text-primary">{{ course.department_name }}</strong>
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold text-dark mb-2"><i class="bi bi-shield-check text-success me-1"></i> Eligibility Criteria</h6>
+                        <p class="text-secondary small mb-3">
+                            {{ course.eligibility }}
+                        </p>
+                    </div>
+
+                    <div class="border-top pt-3 d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('contact') }}" class="btn btn-sm btn-outline-primary">
+                            Enquire for Admission
+                        </a>
+                        <span class="small text-muted"><i class="bi bi-mortarboard me-1"></i> VTU Curriculum</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Admissions Guidance Section -->
+    <div class="mt-5 p-4 p-md-5 rounded-4 bg-primary text-white shadow">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h3 class="fw-bold mb-2">Admissions Guidance &amp; Counseling</h3>
+                <p class="text-white-50 mb-0">
+                    Admission to B.E. programs at STJIT is based on rank secured in <strong>Karnataka Common Entrance Test (KCET)</strong> or <strong>COMEDK</strong>, along with Management Quota seats as per Government of Karnataka guidelines.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{{ url_for('contact') }}" class="btn btn-warning text-dark fw-bold px-4 py-2">
+                    <i class="bi bi-chat-left-text me-1"></i> Contact Admissions Desk
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

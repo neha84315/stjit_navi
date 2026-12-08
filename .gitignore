@@ -1,0 +1,19 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+__pycache__*
+
+# Environment & local secrets
+.env
+.venv/
+venv/
+ENV/
+
+# Duplicate backup files/folders in workspace
+* - Copy*
+* - Copy*/
+
+# OS & editor files
+.DS_Store
+Thumbs.db

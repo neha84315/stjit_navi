@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="buildingGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3c72;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2a5298;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="buildingGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00897b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#004d40;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Sky -->
+  <rect width="700" height="450" rx="20" fill="url(#skyGrad)"/>
+
+  <!-- Sun / Tech Orb -->
+  <circle cx="560" cy="110" r="45" fill="#ffb74d" opacity="0.3"/>
+  <circle cx="560" cy="110" r="32" fill="#ffa726" opacity="0.6"/>
+
+  <!-- Ground / Campus Lawn -->
+  <path d="M 0 350 Q 250 320 700 350 L 700 450 L 0 450 Z" fill="#e8f5e9"/>
+  <path d="M 0 370 Q 350 350 700 370 L 700 450 L 0 450 Z" fill="#c8e6c9"/>
+
+  <!-- Academic Building 1 (Left Wing) -->
+  <rect x="80" y="190" width="160" height="170" rx="4" fill="url(#buildingGrad1)"/>
+  <!-- Windows -->
+  <g fill="#bbdefb" opacity="0.8">
+    <rect x="95" y="210" width="22" height="28" rx="2"/>
+    <rect x="130" y="210" width="22" height="28" rx="2"/>
+    <rect x="165" y="210" width="22" height="28" rx="2"/>
+    <rect x="200" y="210" width="22" height="28" rx="2"/>
+
+    <rect x="95" y="255" width="22" height="28" rx="2"/>
+    <rect x="130" y="255" width="22" height="28" rx="2"/>
+    <rect x="165" y="255" width="22" height="28" rx="2"/>
+    <rect x="200" y="255" width="22" height="28" rx="2"/>
+
+    <rect x="95" y="300" width="22" height="28" rx="2"/>
+    <rect x="130" y="300" width="22" height="28" rx="2"/>
+    <rect x="165" y="300" width="22" height="28" rx="2"/>
+    <rect x="200" y="300" width="22" height="28" rx="2"/>
+  </g>
+
+  <!-- Main Block / Tower -->
+  <rect x="220" y="140" width="220" height="220" rx="6" fill="#1565c0"/>
+  <!-- Clock / Emblem Tower -->
+  <polygon points="300,140 330,80 360,140" fill="#0d47a1"/>
+  <circle cx="330" cy="115" r="10" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Entrance Portal -->
+  <rect x="295" y="290" width="70" height="70" rx="35" fill="#0d47a1"/>
+  <rect x="305" y="305" width="50" height="55" rx="25" fill="#e0e0e0"/>
+
+  <!-- Windows Main Block -->
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="245" y="160" width="30" height="22" rx="2"/>
+    <rect x="290" y="160" width="30" height="22" rx="2"/>
+    <rect x="340" y="160" width="30" height="22" rx="2"/>
+    <rect x="385" y="160" width="30" height="22" rx="2"/>
+
+    <rect x="245" y="200" width="30" height="22" rx="2"/>
+    <rect x="290" y="200" width="30" height="22" rx="2"/>
+    <rect x="340" y="200" width="30" height="22" rx="2"/>
+    <rect x="385" y="200" width="30" height="22" rx="2"/>
+
+    <rect x="245" y="240" width="30" height="22" rx="2"/>
+    <rect x="290" y="240" width="30" height="22" rx="2"/>
+    <rect x="340" y="240" width="30" height="22" rx="2"/>
+    <rect x="385" y="240" width="30" height="22" rx="2"/>
+  </g>
+
+  <!-- Right Wing (CSE & Tech Block) -->
+  <rect x="420" y="180" width="190" height="180" rx="5" fill="url(#buildingGrad2)"/>
+  <g fill="#b2dfdb" opacity="0.85">
+    <rect x="445" y="205" width="28" height="26" rx="2"/>
+    <rect x="490" y="205" width="28" height="26" rx="2"/>
+    <rect x="535" y="205" width="28" height="26" rx="2"/>
+    <rect x="575" y="205" width="20" height="26" rx="2"/>
+
+    <rect x="445" y="250" width="28" height="26" rx="2"/>
+    <rect x="490" y="250" width="28" height="26" rx="2"/>
+    <rect x="535" y="250" width="28" height="26" rx="2"/>
+    <rect x="575" y="250" width="20" height="26" rx="2"/>
+
+    <rect x="445" y="295" width="28" height="26" rx="2"/>
+    <rect x="490" y="295" width="28" height="26" rx="2"/>
+    <rect x="535" y="295" width="28" height="26" rx="2"/>
+    <rect x="575" y="295" width="20" height="26" rx="2"/>
+  </g>
+
+  <!-- Department Signboards -->
+  <rect x="445" y="160" width="130" height="22" rx="4" fill="#004d40"/>
+  <text x="455" y="175" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#ffffff">CSE DEPARTMENT</text>
+
+  <rect x="250" y="125" width="160" height="20" rx="3" fill="#0d47a1"/>
+  <text x="260" y="139" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#ffffff">STJIT RANEBENNUR</text>
+
+  <!-- Smart Navigation Route Line Visualization (Pulsing Network Pathway) -->
+  <path d="M 60 410 C 180 390 220 370 330 360 C 430 350 490 380 620 400" stroke="#00b0ff" stroke-width="5" stroke-dasharray="10 6" fill="none"/>
+  
+  <!-- Waypoint Markers -->
+  <g transform="translate(180, 385)">
+    <circle cx="0" cy="0" r="9" fill="#00e676" />
+    <circle cx="0" cy="0" r="4" fill="#ffffff" />
+    <text x="14" y="4" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#2e7d32">Entrance Gate</text>
+  </g>
+
+  <g transform="translate(330, 355)">
+    <circle cx="0" cy="0" r="9" fill="#2979ff" />
+    <circle cx="0" cy="0" r="4" fill="#ffffff" />
+    <text x="14" y="-8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#1565c0">Main Admin Block</text>
+  </g>
+
+  <g transform="translate(510, 375)">
+    <circle cx="0" cy="0" r="11" fill="#ff1744" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="5" fill="#ffffff" />
+    <text x="16" y="5" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#c2185b">CSE Dept &amp; Labs</text>
+  </g>
+</svg>

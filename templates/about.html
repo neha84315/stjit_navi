@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}About STJIT - S.T.J. Institute of Technology, Ranebennur{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Institutional Profile</span>
+        <h1 class="fw-bold text-dark mt-2">About S.T.J. Institute of Technology</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            A premier institution for technical education in Karnataka, committed to academic excellence, innovation, and ethical engineering since 1980.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- College History & Overview -->
+    <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-6">
+            <span class="badge bg-primary mb-2">Our Heritage</span>
+            <h2 class="fw-bold text-dark mb-3">Empowering Engineers for Over 4 Decades</h2>
+            <p class="text-secondary">
+                <strong>S.T.J. Institute of Technology (STJIT)</strong> was established in the year <strong>1980</strong> under the auspices of <em>Sri Taralabalu Jagadguru Brihanmath, Sirigere</em>. The institute is dedicated to delivering industry-aligned engineering education to students across Karnataka and India.
+            </p>
+            <p class="text-secondary">
+                Spread across an expansive, eco-friendly 40+ acre campus in Ranebennur, the college provides a serene academic ambience paired with state-of-the-art laboratory facilities, smart classrooms, a central library, and digital seminar halls.
+            </p>
+            <div class="p-3 bg-light rounded-3 border">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="{{ url_for('static', filename='images/stjit_emblem.png') }}" alt="STJIT Official Emblem" style="width: 58px; height: 58px; object-fit: contain;">
+                    <div>
+                        <strong class="d-block text-dark">VTU Affiliated &amp; AICTE Approved • Code: 2ST</strong>
+                        <span class="small text-muted">Motto: <em>"Service is Salvation"</em> | Sri Taralabalu Jagadguru Brihanmath</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <img src="{{ url_for('static', filename='images/stjit_campus_main.jpg') }}" alt="S.T.J. Institute of Technology Campus" class="img-fluid" style="height: 220px; object-fit: cover;">
+                <div class="bg-primary text-white p-3 text-center">
+                    <h4 class="fw-bold mb-0">STJIT Ranebennur</h4>
+                    <p class="small text-white-50 mb-0">Established 1980 • 44+ Years of Educational Legacy</p>
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <h5 class="fw-bold text-dark mb-3">Key Highlights</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 text-secondary small mb-0">
+                        <li><i class="bi bi-check2-circle text-success me-2"></i> Dedicated Computer Science &amp; Engineering research ecosystem</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i> High-speed 500+ Mbps campus-wide Wi-Fi backbone</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i> Comprehensive Training &amp; Placement Cell with stellar placements</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i> Robust student innovation clubs, hackathons, and technical symposiums</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i> Well-connected to NH-4 (PB Road) and Ranebennur Railway Station</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+                <div class="icon-box blue mb-3">
+                    <i class="bi bi-eye-fill"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-3">Our Vision</h4>
+                <p class="text-secondary mb-0">
+                    {{ college.vision }}
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+                <div class="icon-box teal mb-3">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-3">Our Mission</h4>
+                <p class="text-secondary mb-0">
+                    {{ college.mission }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campus Infrastructure -->
+    <div class="mt-4">
+        <div class="text-center mb-4">
+            <span class="section-tag">Facilities</span>
+            <h3 class="fw-bold text-dark">World-Class Campus Infrastructure</h3>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-3 bg-white rounded-3 border h-100">
+                    <i class="bi bi-book-half text-primary fs-3 mb-2"></i>
+                    <h5 class="fw-bold mb-1">Central Library</h5>
+                    <p class="small text-muted">Over 45,000+ volumes, IEEE digital subscriptions, and spacious reading halls.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-white rounded-3 border h-100">
+                    <i class="bi bi-cpu text-info fs-3 mb-2"></i>
+                    <h5 class="fw-bold mb-1">Advanced Computing Center</h5>
+                    <p class="small text-muted">Modern computer labs equipped with Intel Core i7 systems and high-speed fiber internet.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-white rounded-3 border h-100">
+                    <i class="bi bi-bus-front text-warning fs-3 mb-2"></i>
+                    <h5 class="fw-bold mb-1">Campus Fleet &amp; Hostel</h5>
+                    <p class="small text-muted">Dedicated bus fleet serving surrounding districts, plus separate boys &amp; girls hostels.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

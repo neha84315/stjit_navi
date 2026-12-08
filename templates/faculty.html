@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Directory - STJIT NAVI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Academic Mentors</span>
+        <h1 class="fw-bold text-dark mt-2">Faculty Directory</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Meet our esteemed professors, researchers, and technical mentors dedicated to student innovation and academic rigor.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Filter Pills -->
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-5">
+        <a href="{{ url_for('faculty') }}" class="btn btn-sm {% if not selected_dept %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill px-3">
+            All Departments
+        </a>
+        {% for d in departments %}
+        <a href="{{ url_for('faculty', dept=d.code) }}" class="btn btn-sm {% if selected_dept == d.code %}btn-primary{% else %}btn-outline-secondary{% endif %} rounded-pill px-3">
+            {{ d.code }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Faculty Cards Grid -->
+    <div class="row g-4">
+        {% for prof in faculty_members %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden border">
+                <div class="p-4 bg-white d-flex align-items-center gap-3 border-bottom">
+                    <div class="bg-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 58px; height: 58px;">
+                        <i class="bi bi-person-bounding-box fs-3"></i>
+                    </div>
+                    <div>
+                        <span class="badge bg-secondary-subtle text-secondary mb-1">{{ prof.department_code }} Dept</span>
+                        <h5 class="fw-bold text-dark mb-0">{{ prof.name }}</h5>
+                        <small class="text-primary fw-semibold">{{ prof.designation }}</small>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 bg-light d-flex flex-column justify-content-between">
+                    <ul class="list-unstyled small text-secondary mb-3 d-flex flex-column gap-2">
+                        <li><i class="bi bi-mortarboard-fill text-muted me-2"></i> <strong>Qualification:</strong> {{ prof.qualification }}</li>
+                        <li><i class="bi bi-award-fill text-muted me-2"></i> <strong>Experience:</strong> {{ prof.experience_years }} Years</li>
+                        <li><i class="bi bi-gear-wide-connected text-muted me-2"></i> <strong>Specialization:</strong> {{ prof.specialization }}</li>
+                    </ul>
+
+                    <div class="border-top pt-2">
+                        <a href="mailto:{{ prof.email }}" class="small text-decoration-none text-muted">
+                            <i class="bi bi-envelope-fill me-1 text-primary"></i> {{ prof.email }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

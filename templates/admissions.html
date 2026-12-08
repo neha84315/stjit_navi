@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Admissions 2026-27 - STJIT NAVI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Admissions 2026-27</span>
+        <h1 class="fw-bold text-dark mt-2">B.E. Degree Admissions at STJIT</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Join S.T.J. Institute of Technology, Ranebennur. Approved by AICTE, New Delhi, and affiliated to VTU Belagavi (College Code: 2ST).
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Eligibility & Admission Process -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 border">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="icon-box blue mb-0">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold text-dark mb-0">Eligibility Criteria</h4>
+                        <small class="text-muted">As per VTU &amp; Government of Karnataka</small>
+                    </div>
+                </div>
+                <ul class="list-unstyled d-flex flex-column gap-3 text-secondary small">
+                    <li class="d-flex align-items-start gap-2">
+                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                        <span>Passed 10+2 / 2nd PUC examination with Physics and Mathematics as compulsory subjects.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                        <span>Along with Chemistry / Bio-Technology / Computer Science / Electronics as optional subjects.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                        <span>Minimum aggregate of <strong>45% marks</strong> in qualifying examination (<strong>40%</strong> for SC/ST/OBC category candidates).</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                        <span>A valid score rank in <strong>KCET</strong> (Karnataka CET) or <strong>COMEDK</strong>.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 border">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="icon-box teal mb-0">
+                        <i class="bi bi-card-checklist"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold text-dark mb-0">Admission Channels</h4>
+                        <small class="text-muted">Quota Distribution</small>
+                    </div>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                    <div class="p-3 bg-light rounded-3 border">
+                        <strong class="d-block text-dark mb-1"><i class="bi bi-person-badge text-primary me-2"></i> KCET Quota (KEA Government Seats)</strong>
+                        <p class="small text-muted mb-0">Students appearing for KCET counseling can select STJIT (College Code: <strong>2ST</strong>).</p>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 border">
+                        <strong class="d-block text-dark mb-1"><i class="bi bi-trophy text-warning me-2"></i> COMEDK Quota</strong>
+                        <p class="small text-muted mb-0">Available for non-Karnataka and Karnataka students via centralized COMEDK counseling.</p>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 border">
+                        <strong class="d-block text-dark mb-1"><i class="bi bi-building-check text-success me-2"></i> Management / Direct Admissions</strong>
+                        <p class="small text-muted mb-0">Direct admission guidance for eligible candidates through institutional admissions desk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to action -->
+    <div class="p-4 p-md-5 rounded-4 bg-primary text-white shadow d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+        <div>
+            <h3 class="fw-bold mb-2">Need Admission Assistance?</h3>
+            <p class="text-white-50 mb-0">Our admissions desk is available on campus to answer fee structure, seat availability, and document verification queries.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('contact') }}" class="btn btn-warning text-dark fw-bold px-4 py-2">
+                <i class="bi bi-chat-dots me-1"></i> Contact Admissions Desk
+            </a>
+            <a href="{{ url_for('directions') }}" class="btn btn-outline-light px-4 py-2">
+                <i class="bi bi-geo-alt me-1"></i> Visit Campus
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

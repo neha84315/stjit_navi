@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & Campus Visit - STJIT NAVI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Get in Touch</span>
+        <h1 class="fw-bold text-dark mt-2">Contact STJIT &amp; Campus Enquiries</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Have questions about admissions, campus tours, or academic programs? Reach out to our campus office or submit an enquiry.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Contact Information Column -->
+        <div class="col-lg-5">
+            <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                <h4 class="fw-bold text-dark mb-4">Campus Information Desk</h4>
+
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="icon-box blue mb-0" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Campus Address</h6>
+                        <p class="text-secondary small mb-0">
+                            <strong>{{ college.name }}</strong><br>
+                            {{ college.address }}<br>
+                            {{ college.city }}, {{ college.district }} District<br>
+                            {{ college.state }} - {{ college.pincode }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="icon-box teal mb-0" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                        <i class="bi bi-telephone-fill"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Telephone &amp; Fax</h6>
+                        <p class="text-secondary small mb-0">
+                            Office: {{ college.phone }}<br>
+                            Admissions: +91 8373 262075
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="icon-box amber mb-0" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                        <i class="bi bi-envelope-fill"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Email Inquiries</h6>
+                        <p class="text-secondary small mb-0">
+                            Principal: {{ college.email }}<br>
+                            CSE Dept: hod_cse@stjit.ac.in
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-light p-3 rounded-3 mt-4">
+                    <h6 class="fw-bold mb-1 text-dark"><i class="bi bi-compass text-primary me-2"></i> Outside Navigation</h6>
+                    <p class="small text-muted mb-2">Looking for driving directions to STJIT?</p>
+                    <a href="{{ url_for('directions') }}" class="btn btn-outline-primary btn-sm w-100">
+                        <i class="bi bi-signpost-2 me-1"></i> Open Google Maps Direction Page
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Enquiry Form Column -->
+        <div class="col-lg-7">
+            <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+                <span class="badge bg-primary-subtle text-primary mb-2">Send a Message</span>
+                <h4 class="fw-bold text-dark mb-3">Campus Enquiry Form</h4>
+                <p class="text-secondary small mb-4">
+                    Fill out the form below. Inquiries are stored in our campus database and addressed by the administrative office.
+                </p>
+
+                <form method="POST" action="{{ url_for('contact') }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Full Name *</label>
+                            <input type="text" name="name" class="form-control" placeholder="e.g. Rahul Patil" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Email Address *</label>
+                            <input type="email" name="email" class="form-control" placeholder="e.g. rahul@example.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="e.g. +91 9876543210">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Subject *</label>
+                            <select name="subject" class="form-select" required>
+                                <option value="" selected disabled>Select inquiry type...</option>
+                                <option value="B.E. Admissions">B.E. Admissions &amp; Eligibility</option>
+                                <option value="CSE Department Query">CSE Department &amp; Labs Inquiry</option>
+                                <option value="Campus Visit Tour">Campus Visit / Navigation Tour</option>
+                                <option value="General Query">General Administrative Query</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">Message *</label>
+                            <textarea name="message" class="form-control" rows="4" placeholder="How can we assist you?" required></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary-gradient px-4 py-2">
+                                <i class="bi bi-send-fill me-1"></i> Submit Campus Enquiry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

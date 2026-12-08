@@ -1,0 +1,1060 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Campus - Google Maps Style Indoor Navigation - STJIT NAVI{% endblock %}
+
+{% block content %}
+<!-- Page Header (Matching directions.html) -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Indoor Navigation • Dijkstra Shortest Path</span>
+        <h1 class="fw-bold text-dark mt-2">Explore STJIT Campus (Indoor Map &amp; Walkthrough)</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Navigate from the <strong>Main Entrance</strong> past <strong>Admin Office (Left)</strong> &amp; <strong>Training &amp; Placement (Right)</strong> to the <strong>Principal's Cabin</strong>, <strong>Main Lab &amp; Washroom</strong>, <strong>CSE Wing (212 → 209 → 204–207 → 203–200 → 218)</strong>, or down the stairs to the <strong>Ground Floor Library</strong>.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- ========================================================
+             LEFT PANEL: Route Finder, Tours, Rooms & Landmark Photos
+             ======================================================== -->
+        <div class="col-lg-5">
+            <div class="directions-card mb-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-compass-fill text-primary fs-4"></i>
+                    <h4 class="fw-bold text-dark mb-0">Indoor Route Finder</h4>
+                </div>
+                <p class="text-secondary small mb-3">
+                    Pick your <strong>Starting Point</strong> and <strong>Destination</strong> to compute the exact shortest indoor route using Dijkstra's algorithm.
+                </p>
+
+                <!-- Starting Point & Destination Selectors -->
+                <div class="mb-3">
+                    <label for="startRoomSelect" class="form-label small fw-bold">Starting Point (Your Location)</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-white"><i class="bi bi-record-circle-fill text-primary"></i></span>
+                        <select id="startRoomSelect" class="form-select" onchange="calculateIndoorRoute(false)">
+                            {% for loc in campus_locations %}
+                                {% if loc.category != 'Corridor' %}
+                                <option value="{{ loc.location_id }}" {% if loc.location_id == 'GATE_ENTRANCE' %}selected{% endif %}>
+                                    [{{ 'Ground' if loc.floor_number == 0 else '1st Floor' }}] {{ loc.location_name }}
+                                </option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="destRoomSelect" class="form-label small fw-bold">Destination</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-white"><i class="bi bi-geo-alt-fill text-danger"></i></span>
+                        <select id="destRoomSelect" class="form-select" onchange="calculateIndoorRoute(false)">
+                            {% for loc in campus_locations %}
+                                {% if loc.category != 'Corridor' %}
+                                <option value="{{ loc.location_id }}" {% if loc.location_id == 'ROOM_202' %}selected{% endif %}>
+                                    [{{ 'Ground' if loc.floor_number == 0 else '1st Floor' }}] {{ loc.location_name }}
+                                </option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <button type="button" id="calcIndoorRouteBtn" class="btn btn-primary-gradient w-100 mb-2" onclick="calculateIndoorRoute(true)">
+                        <i class="bi bi-signpost-2-fill me-1"></i> Get Indoor Route &amp; Start Navigation
+                    </button>
+                    <button type="button" id="swapIndoorBtn" class="btn btn-outline-secondary w-100 btn-sm" onclick="swapIndoorLocations()">
+                        <i class="bi bi-arrow-down-up me-1"></i> Swap Start &amp; Destination
+                    </button>
+                </div>
+
+                <!-- Route / Tour Switcher -->
+                <div class="border-top pt-3 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="form-label small fw-bold text-uppercase text-muted mb-0">Video Walkthrough Tours</label>
+                        <span class="badge bg-light text-secondary border"><i class="bi bi-volume-mute me-1"></i>No Audio</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="button" id="tour1Btn" class="tour-switch-btn active" onclick="selectTour('tour1', true)">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-dark small">
+                                    <i class="bi bi-play-circle-fill text-primary me-1"></i> Tour 1: Full Department Tour
+                                </span>
+                                <span class="badge bg-primary-subtle text-primary">05:59</span>
+                            </div>
+                            <div class="text-secondary" style="font-size: 0.78rem;">
+                                Continuous silent walkthrough from Front Entrance past Admin/T&amp;P &amp; Principal's wing to CSE Rooms (200–218).
+                            </div>
+                        </button>
+
+                        <button type="button" id="tour2Btn" class="tour-switch-btn" onclick="selectTour('tour2', true)">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-dark small">
+                                    <i class="bi bi-book-half text-success me-1"></i> Tour 2: Department &amp; Way to Library
+                                </span>
+                                <span class="badge bg-success-subtle text-success">03:03</span>
+                            </div>
+                            <div class="text-secondary" style="font-size: 0.78rem;">
+                                Continuous silent walkthrough to the Stairs and down to the Ground Floor Central Library.
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room Directory & Quick-Pick Destination Buttons -->
+                <div class="border-top pt-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="small fw-bold text-muted mb-0 text-uppercase">Quick-Pick Destinations:</h6>
+                        <span class="badge bg-light text-secondary border">All Rooms &amp; Labs</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ADMIN_OFFICE" onclick="pickDestination('ADMIN_OFFICE', this)">
+                            <span class="room-num-pill">A</span> Admin Office
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="PLACEMENT_CELL" onclick="pickDestination('PLACEMENT_CELL', this)">
+                            <span class="room-num-pill">T</span> Training &amp; Placement
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="PRINCIPAL_CABIN" onclick="pickDestination('PRINCIPAL_CABIN', this)">
+                            <span class="room-num-pill"><i class="bi bi-person-badge"></i></span> Principal's Cabin
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="MAIN_LAB" onclick="pickDestination('MAIN_LAB', this)">
+                            <span class="room-num-pill"><i class="bi bi-pc-display"></i></span> Main Lab
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="WASHROOM" onclick="pickDestination('WASHROOM', this)">
+                            <span class="room-num-pill"><i class="bi bi-door-closed"></i></span> Washroom
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_212" onclick="pickDestination('ROOM_212', this)">
+                            <span class="room-num-pill">212</span> UPS Room
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_211" onclick="pickDestination('ROOM_211', this)">
+                            <span class="room-num-pill">211</span> Hardware Lab
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_210" onclick="pickDestination('ROOM_210', this)">
+                            <span class="room-num-pill">210</span> Prog Lab
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_209" onclick="pickDestination('ROOM_209', this)">
+                            <span class="room-num-pill">209</span> Project Lab
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_206" onclick="pickDestination('ROOM_206', this)">
+                            <span class="room-num-pill">204–207</span> Class Rooms
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_203" onclick="pickDestination('ROOM_203', this)">
+                            <span class="room-num-pill">203</span> Software Lab
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn active" data-loc="ROOM_202" onclick="pickDestination('ROOM_202', this)">
+                            <span class="room-num-pill">202</span> Programming Lab
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_201" onclick="pickDestination('ROOM_201', this)">
+                            <span class="room-num-pill">201</span> Staff Room
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_200" onclick="pickDestination('ROOM_200', this)">
+                            <span class="room-num-pill">200</span> HOD Cabin
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="ROOM_218" onclick="pickDestination('ROOM_218', this)">
+                            <span class="room-num-pill">218</span> Seminar Hall
+                        </button>
+                        <button type="button" class="btn btn-sm room-quick-btn" data-loc="LIBRARY" onclick="pickDestination('LIBRARY', this)">
+                            <span class="room-num-pill"><i class="bi bi-book"></i> Library</span> (Ground Floor • Tour 2)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selected Destination Summary Box + QR Checkpoint Link -->
+                <div id="destinationSummaryBox" class="bg-light p-3 rounded-3 mt-4 small text-secondary border">
+                    <strong class="d-block text-dark mb-1">
+                        <i class="bi bi-pin-map-fill text-primary me-1"></i>
+                        <span id="destSummaryTitle">Shortest Route Ready</span>
+                    </strong>
+                    <div id="destSummaryBody">
+                        Select any starting point and destination to view the Google Maps–style indoor route, turn-by-turn steps, and walkthrough video.
+                    </div>
+                    <div class="mt-2 pt-2 border-top d-flex align-items-center gap-2">
+                        <span class="text-muted text-nowrap" style="font-size: 0.74rem;"><i class="bi bi-qr-code me-1"></i>QR Link:</span>
+                        <input type="text" id="qrCheckpointUrl" class="form-control form-control-sm bg-white" style="font-size: 0.72rem;" readonly>
+                        <button type="button" id="copyQrLinkBtn" class="btn btn-sm btn-outline-primary text-nowrap" style="font-size: 0.72rem;" onclick="copyQrCheckpointUrl()">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Front Entrance & Department Landmark Photo Cards -->
+            <div class="directions-card">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h6 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-camera-fill text-primary me-1"></i> Entrance &amp; Department Landmarks
+                    </h6>
+                    <span class="badge bg-primary-subtle text-primary">STJIT Main Block</span>
+                </div>
+                <p class="text-secondary small mb-2">
+                    Enter through the front portico (<strong>Admin Office</strong> Left, <strong>T&amp;P Cell</strong> Right), then follow the main corridor to <strong>Principal's Cabin (Left)</strong>, <strong>Stairs</strong>, <strong>Main Lab &amp; Washroom (Right)</strong>, or turn into the <strong>CSE Wing (212 → 218)</strong>.
+                </p>
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <div class="landmark-photo-wrap">
+                            <img src="{{ url_for('static', filename='images/stjit_campus_main.jpg') }}"
+                                 alt="STJIT Front Grand Entrance Stairs"
+                                 style="height: 150px; object-fit: cover;">
+                        </div>
+                        <div class="text-muted text-center mt-1" style="font-size: 0.72rem;">Front Grand Entrance Stairs</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="landmark-photo-wrap">
+                            <img src="{{ url_for('static', filename='vedio&photo/dwpartment photo.jpg') }}"
+                                 alt="CSE Department Corridor Signboard"
+                                 style="height: 150px; object-fit: cover;">
+                        </div>
+                        <div class="text-muted text-center mt-1" style="font-size: 0.72rem;">CSE Corridor (200–218)</div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top small">
+                    <span class="text-muted"><i class="bi bi-signpost-2 me-1"></i> Visual Landmarks</span>
+                    <a href="{{ url_for('directions') }}" class="text-decoration-none fw-semibold">
+                        <i class="bi bi-geo-alt me-1"></i> External Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             RIGHT PANEL: Google Maps Indoor Map, HUD, Video & Guide
+             ======================================================== -->
+        <div class="col-lg-7">
+            <!-- 1. Google Maps Style Indoor Navigation Card -->
+            <div class="map-frame-wrapper mb-4">
+                <!-- Route Summary Header -->
+                <div class="bg-white border-bottom px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge bg-primary me-1"><i class="bi bi-map-fill me-1"></i> Google Maps Indoor</span>
+                        <strong class="text-dark" id="routeHeaderText">Main Gate → 202 - Programming Lab</strong>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 small">
+                        <span class="badge bg-info-subtle text-info border border-info-subtle" id="routeDistanceBadge">-- m</span>
+                        <span class="badge bg-warning-subtle text-dark border border-warning-subtle" id="routeTimeBadge">~-- sec</span>
+                        <span class="badge bg-secondary-subtle text-secondary border" id="routeFloorBadge">1st Floor</span>
+                    </div>
+                </div>
+
+                <!-- Google Maps Green Live Turn-by-Turn HUD Banner -->
+                <div id="gmapsHudBanner" class="gmaps-hud-banner">
+                    <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                        <div class="d-flex align-items-center gap-3 flex-grow-1">
+                            <div class="gmaps-turn-icon-box" id="hudTurnIcon">
+                                <i class="bi bi-arrow-up"></i>
+                            </div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 small opacity-75">
+                                    <span id="hudStepCounter">Step 1</span>
+                                    <span>•</span>
+                                    <span id="hudStepDist">-- m</span>
+                                </div>
+                                <div class="fw-bold fs-6" id="hudInstruction">
+                                    Loading shortest indoor route...
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <button type="button" id="voiceToggleBtn" class="btn btn-sm btn-light bg-opacity-25 text-dark fw-semibold" onclick="toggleVoiceGuidance()" title="Toggle Voice Guidance">
+                                <i class="bi bi-volume-up-fill"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light bg-opacity-25 text-dark fw-semibold" onclick="stepNavigation(-1)" title="Previous Step">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                            <button type="button" id="liveNavToggleBtn" class="btn btn-sm btn-warning fw-bold px-3" onclick="toggleLiveNavigation()">
+                                <i class="bi bi-cursor-fill me-1"></i> Start Navigation
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light bg-opacity-25 text-dark fw-semibold" onclick="stepNavigation(1)" title="Next Step">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Google Maps Viewport -->
+                <div class="gmaps-map-viewport">
+                    <div class="gmaps-compass-badge" id="activeFloorLabel">
+                        <i class="bi bi-compass text-danger me-1"></i> Facing Inward ↑ &nbsp;|&nbsp; View: Full Floorplan
+                    </div>
+
+                    <svg id="indoorCampusMap" class="indoor-svg-map" viewBox="0 0 920 515" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google Maps Style STJIT Indoor Floor Map">
+                        <defs>
+                            <filter id="bldgShadow" x="-5%" y="-5%" width="110%" height="110%">
+                                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+                            </filter>
+                            <pattern id="stairsPattern" width="8" height="6" patternUnits="userSpaceOnUse">
+                                <rect width="8" height="6" fill="#fef3c7"/>
+                                <line x1="0" y1="5" x2="8" y2="5" stroke="#d97706" stroke-width="1.4"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Google Maps Grounds & Courtyard -->
+                        <rect x="0" y="0" width="920" height="515" fill="#e8eaed"/>
+                        <rect x="14" y="405" width="145" height="96" rx="14" fill="#ceead6" opacity="0.75"/>
+                        <circle cx="52" cy="440" r="11" fill="#81c995"/>
+                        <circle cx="105" cy="465" r="10" fill="#81c995"/>
+
+                        <!-- Dynamic Layers Rendered by JS -->
+                        <g id="svgFloorplanLayer"></g>
+                        <g id="svgBaseEdges"></g>
+                        <g id="svgRouteEdges"></g>
+                        <g id="svgPinsLayer"></g>
+                    </svg>
+
+                    <!-- Floating Google Maps Controls (Floor Picker + Zoom) -->
+                    <div class="gmaps-floating-controls">
+                        <div class="gmaps-control-group" aria-label="Floor Switcher">
+                            <button type="button" class="gmaps-ctrl-btn" id="floorBtn1F" onclick="setFloorView('1F')">1F</button>
+                            <button type="button" class="gmaps-ctrl-btn" id="floorBtnGF" onclick="setFloorView('GF')">GF</button>
+                            <button type="button" class="gmaps-ctrl-btn active" id="floorBtnALL" onclick="setFloorView('ALL')">All</button>
+                        </div>
+                        <div class="gmaps-control-group" aria-label="Zoom Controls">
+                            <button type="button" class="gmaps-ctrl-btn" onclick="zoomMap(1.2)" title="Zoom In">+</button>
+                            <button type="button" class="gmaps-ctrl-btn" onclick="zoomMap(0.83)" title="Zoom Out">&minus;</button>
+                            <button type="button" class="gmaps-ctrl-btn" onclick="resetMapCamera()" title="Reset View"><i class="bi bi-crosshair"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Legend -->
+                <div class="px-3 py-2 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 small" style="font-size: 0.74rem;">
+                    <div class="d-flex flex-wrap gap-2">
+                        <span><span class="badge rounded-pill" style="background:#e8f0fe;color:#1967d2;border:1px solid #8ab4f8;">Labs</span></span>
+                        <span><span class="badge rounded-pill" style="background:#fef7e0;color:#b06000;border:1px solid #fdd663;">Class Rooms</span></span>
+                        <span><span class="badge rounded-pill" style="background:#fce8e6;color:#c5221f;border:1px solid #f28b82;">Admin / T&amp;P / Principal / HOD</span></span>
+                        <span><span class="badge rounded-pill" style="background:#e6f4ea;color:#137333;border:1px solid #81c995;">Library / Gate</span></span>
+                        <span><span class="badge rounded-pill" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;">Stairs</span></span>
+                    </div>
+                    <span class="text-muted">Click any room block on the map</span>
+                </div>
+
+                <!-- Turn-by-Turn Step List -->
+                <div class="p-3 bg-white">
+                    <h6 class="fw-bold text-dark small text-uppercase mb-2">
+                        <i class="bi bi-list-ol text-primary me-1"></i> Turn-by-Turn Indoor Directions (Click any step to preview)
+                    </h6>
+                    <div id="indoorStepsContainer" class="indoor-steps-list d-grid gap-2">
+                        <!-- Steps rendered dynamically from /api/navigate -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Embedded Continuous Video Walkthrough Player -->
+            <div class="map-frame-wrapper mb-4">
+                <div class="bg-white border-bottom px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge bg-primary me-1" id="playerTourBadge">Tour 1</span>
+                        <strong class="text-dark" id="playerTourTitle">Full Department Tour (Entrance, Admin/T&amp;P &amp; CSE Wing)</strong>
+                    </div>
+                    <div class="d-flex gap-1 align-items-center">
+                        <span class="badge bg-secondary-subtle text-secondary border"><i class="bi bi-volume-mute-fill me-1"></i>No Audio</span>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle">
+                            <i class="bi bi-stairs me-1"></i> Includes Stairs
+                        </span>
+                    </div>
+                </div>
+
+                <video id="campusTourVideo"
+                       class="campus-video-player"
+                       controls
+                       muted
+                       playsinline
+                       preload="metadata"
+                       poster="{{ url_for('static', filename='images/stjit_campus_main.jpg') }}">
+                    <source id="campusTourSource"
+                            src="{{ url_for('static', filename='vedio&photo/WhatsApp Video 2026-12-07 at 9.58.40 PM (1).mp4') }}"
+                            type="video/mp4">
+                    Your browser does not support HTML5 video playback.
+                </video>
+
+                <div class="bg-light px-4 py-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
+                    <span id="playerCaption">
+                        <i class="bi bi-info-circle text-primary me-1"></i>
+                        Visual-only continuous walkthrough from Entrance past Admin/T&amp;P to the CSE Wing.
+                    </span>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="selectTour('tour1', true)">Tour 1</button>
+                        <button type="button" class="btn btn-sm btn-outline-success py-0 px-2" onclick="selectTour('tour2', true)">Tour 2</button>
+                        <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2" onclick="replayCurrentTour()">Replay 00:00</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 3-Card Step-by-Step Guidance Section -->
+            <div class="card border-0 bg-white shadow-sm rounded-4 p-4 border">
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="bi bi-signpost-split text-primary me-2"></i> Floorplan Route Overview
+                </h5>
+                <div class="row g-3 text-secondary small">
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded-3 h-100 bg-light-subtle">
+                            <strong class="d-block text-dark mb-1">
+                                <i class="bi bi-door-open text-success me-1"></i> 1. Entrance, Admin &amp; T&amp;P
+                            </strong>
+                            Enter from the front stairs into the foyer: <strong>Admin Office (A)</strong> is Left, <strong>Training &amp; Placement (T)</strong> is Right. At the main corridor, go Left for <strong>Principal's Cabin</strong> or Right for <strong>Main Lab &amp; Washroom</strong>.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded-3 h-100 bg-light-subtle">
+                            <strong class="d-block text-dark mb-1">
+                                <i class="bi bi-cpu text-primary me-1"></i> 2. CSE Wing Loop (212 → 218)
+                            </strong>
+                            Turn North into the CSE corridor past <code>212</code> UPS, <code>211</code> Hardware Lab &amp; <code>210</code> Prog Lab; turn Right past <code>209</code> Project Lab &amp; <code>207</code>, <code>206</code>; turn Up past <code>204</code>, <code>205</code>; then Left past <code>203</code> Software Lab, <code>202</code> Prog Lab (opposite <code>201</code> Staff Room), <code>200</code> HOD (beside <code>201</code>) &amp; <code>218</code> Seminar Hall.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded-3 h-100 bg-light-subtle">
+                            <strong class="d-block text-dark mb-1">
+                                <i class="bi bi-book text-warning me-1"></i> 3. Stairs &amp; Library
+                            </strong>
+                            Use the staircase on the north side of the main corridor to go up to the <strong>2nd Floor</strong> or down to the <strong>Ground Floor Central Library</strong> (Tour 2).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const CAMPUS_LOCATIONS = {{ campus_locations | tojson }};
+const CAMPUS_ROUTES = {{ campus_routes | tojson }};
+
+const TOURS = {
+    tour1: {
+        badge: "Tour 1",
+        badgeClass: "badge bg-primary me-1",
+        title: "Full Department Tour (Entrance, Admin/T&P, Principal & CSE Wing)",
+        src: {{ url_for('static', filename='vedio&photo/WhatsApp Video 2026-12-07 at 9.58.40 PM (1).mp4') | tojson }},
+        caption: "Visual-only continuous walkthrough from Entrance past Admin Office & T&P Cell into the CSE Wing."
+    },
+    tour2: {
+        badge: "Tour 2",
+        badgeClass: "badge bg-success me-1",
+        title: "Department & Way to Library",
+        src: {{ url_for('static', filename='vedio&photo/WhatsApp Video 2026-12-07 at 10.00.20 PM.mp4') | tojson }},
+        caption: "Visual-only continuous walkthrough to the Stairs and down to the Ground Floor Central Library."
+    }
+};
+
+// Exact room blocks matching the hand-drawn sketch (viewBox 920 x 515)
+const ROOM_BLOCKS = [
+    // Entrance & Foyer (Bottom-Left/Center)
+    { id: "GATE_ENTRANCE",   x: 156, y: 446, w: 108, h: 46, label: "Entrance", sub: "Front Stairs", fill: "#e6f4ea", stroke: "#34a853", text: "#137333" },
+    { id: "ADMIN_OFFICE",    x: 92,  y: 362, w: 86,  h: 44, label: "A • Admin", sub: "Office", fill: "#fce8e6", stroke: "#f28b82", text: "#c5221f" },
+    { id: "PLACEMENT_CELL",  x: 242, y: 362, w: 86,  h: 44, label: "T • T&P", sub: "Placement", fill: "#fce8e6", stroke: "#f28b82", text: "#c5221f" },
+
+    // Main Horizontal Corridor Rooms
+    { id: "PRINCIPAL_CABIN", x: 24,  y: 326, w: 100, h: 48, label: "Principal's", sub: "Cabin", fill: "#fce8e6", stroke: "#f28b82", text: "#c5221f" },
+    { id: "STAIRS_JUNCTION_1F", x: 210, y: 236, w: 94, h: 44, label: "Stairs", sub: "2F / Library ↓", fill: "url(#stairsPattern)", stroke: "#d97706", text: "#92400e" },
+    { id: "MAIN_LAB",        x: 390, y: 336, w: 92,  h: 46, label: "Main Lab", sub: "CSE", fill: "#e8f0fe", stroke: "#8ab4f8", text: "#1967d2" },
+    { id: "WASHROOM",        x: 500, y: 288, w: 92,  h: 44, label: "Washroom", sub: "", fill: "#f1f3f4", stroke: "#9aa0a6", text: "#3c4043" },
+
+    // Vertical CSE Corridor Going Up (212 -> 211 -> 210)
+    { id: "ROOM_212", x: 386, y: 246, w: 92, h: 38, label: "212", sub: "UPS Room", fill: "#f3e8fd", stroke: "#c58af9", text: "#7627bb" },
+    { id: "ROOM_211", x: 386, y: 202, w: 92, h: 38, label: "211", sub: "Hardware Lab", fill: "#e8f0fe", stroke: "#8ab4f8", text: "#1967d2" },
+    { id: "ROOM_210", x: 386, y: 158, w: 92, h: 38, label: "210", sub: "Prog Lab", fill: "#e8f0fe", stroke: "#8ab4f8", text: "#1967d2" },
+
+    // Lower Horizontal CSE Corridor Going Right (209 -> 207 -> 206)
+    { id: "ROOM_209", x: 488, y: 158, w: 78, h: 42, label: "209", sub: "Project Lab", fill: "#e8f0fe", stroke: "#8ab4f8", text: "#1967d2" },
+    { id: "ROOM_207", x: 574, y: 158, w: 68, h: 42, label: "207", sub: "Class Room", fill: "#fef7e0", stroke: "#fdd663", text: "#b06000" },
+    { id: "ROOM_206", x: 650, y: 158, w: 68, h: 42, label: "206", sub: "Class Room", fill: "#fef7e0", stroke: "#fdd663", text: "#b06000" },
+
+    // Far-Right Vertical Turn Going Up (204 -> 205)
+    { id: "ROOM_204", x: 766, y: 106, w: 76, h: 42, label: "204", sub: "Class Room", fill: "#fef7e0", stroke: "#fdd663", text: "#b06000" },
+    { id: "ROOM_205", x: 766, y: 54,  w: 76, h: 42, label: "205", sub: "Class Room", fill: "#fef7e0", stroke: "#fdd663", text: "#b06000" },
+
+    // Upper Horizontal CSE Corridor Going Left (203 -> 202 opposite 201 -> 200 beside 201 -> 218)
+    { id: "ROOM_203", x: 562, y: 12,  w: 96, h: 40, label: "203", sub: "Software Lab", fill: "#e8f0fe", stroke: "#8ab4f8", text: "#1967d2" },
+    { id: "ROOM_202", x: 454, y: 12,  w: 96, h: 40, label: "202", sub: "Prog Lab", fill: "#e8f0fe", stroke: "#8ab4f8", text: "#1967d2" },
+    { id: "ROOM_201", x: 454, y: 86,  w: 96, h: 36, label: "201", sub: "Staff Room", fill: "#fce8e6", stroke: "#f28b82", text: "#c5221f" },
+    { id: "ROOM_200", x: 374, y: 86,  w: 74, h: 36, label: "200", sub: "HOD Cabin", fill: "#fce8e6", stroke: "#f28b82", text: "#c5221f" },
+    { id: "ROOM_218", x: 264, y: 42,  w: 92, h: 44, label: "218", sub: "Seminar Hall", fill: "#f3e8fd", stroke: "#c58af9", text: "#7627bb" },
+
+    // Ground Floor Library Zone (bottom-right card linked via Stairs)
+    { id: "LIBRARY_STAIRS_GF", x: 622, y: 404, w: 94,  h: 48, label: "Stairs (GF)", sub: "From 1F", fill: "url(#stairsPattern)", stroke: "#d97706", text: "#92400e" },
+    { id: "LIBRARY",           x: 736, y: 388, w: 148, h: 80, label: "Central Library", sub: "Ground Floor", fill: "#e6f4ea", stroke: "#34a853", text: "#137333" }
+];
+
+// Graph polyline coordinates aligned accurately to the corridors & rooms in the sketch
+const MAP_COORDS = {
+    GATE_ENTRANCE:       { x: 210, y: 469 },
+    MAIN_FOYER:          { x: 210, y: 384 },
+    ADMIN_OFFICE:        { x: 135, y: 384 },
+    PLACEMENT_CELL:      { x: 285, y: 384 },
+
+    MAIN_JUNCTION_1F:    { x: 210, y: 310 },
+    PRINCIPAL_CABIN:     { x: 74,  y: 350 },
+    STAIRS_JUNCTION_1F:  { x: 257, y: 258 },
+
+    CSE_BRANCH_JUNCTION: { x: 356, y: 310 },
+    MAIN_LAB:            { x: 436, y: 359 },
+    WASHROOM:            { x: 546, y: 310 },
+
+    CSE_VERT_212:        { x: 356, y: 265 },
+    ROOM_212:            { x: 432, y: 265 },
+    CSE_VERT_211:        { x: 356, y: 221 },
+    ROOM_211:            { x: 432, y: 221 },
+    CSE_VERT_210:        { x: 356, y: 138 },
+    ROOM_210:            { x: 432, y: 177 },
+
+    CSE_LOW_209:         { x: 527, y: 138 },
+    ROOM_209:            { x: 527, y: 179 },
+    CSE_LOW_207:         { x: 608, y: 138 },
+    ROOM_207:            { x: 608, y: 179 },
+    CSE_LOW_206:         { x: 738, y: 138 },
+    ROOM_206:            { x: 684, y: 179 },
+
+    CSE_EAST_204:        { x: 738, y: 127 },
+    ROOM_204:            { x: 804, y: 127 },
+    CSE_EAST_205:        { x: 738, y: 69 },
+    ROOM_205:            { x: 804, y: 75 },
+
+    CSE_TOP_203:         { x: 610, y: 69 },
+    ROOM_203:            { x: 610, y: 32 },
+    CSE_TOP_201:         { x: 502, y: 69 },
+    ROOM_202:            { x: 502, y: 32 },
+    ROOM_201:            { x: 502, y: 104 },
+    CSE_TOP_200:         { x: 411, y: 69 },
+    ROOM_200:            { x: 411, y: 104 },
+    ROOM_218:            { x: 310, y: 64 },
+
+    LIBRARY_STAIRS_GF:   { x: 669, y: 428 },
+    LIBRARY:             { x: 810, y: 428 }
+};
+
+let currentTourKey = "tour1";
+let currentRouteData = null;
+let currentStepIndex = 0;
+let liveNavTimer = null;
+let voiceGuidanceEnabled = true;
+let currentFloorMode = "ALL";
+let viewBoxState = { x: 0, y: 0, w: 920, h: 515 };
+let isPanning = false;
+let panStart = { x: 0, y: 0 };
+
+const locationMap = {};
+CAMPUS_LOCATIONS.forEach(loc => { locationMap[loc.location_id] = loc; });
+
+function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+}
+
+function applyViewBox() {
+    const svg = document.getElementById("indoorCampusMap");
+    svg.setAttribute("viewBox", `${viewBoxState.x} ${viewBoxState.y} ${viewBoxState.w} ${viewBoxState.h}`);
+}
+
+function setFloorView(mode) {
+    currentFloorMode = mode;
+    document.getElementById("floorBtn1F").classList.toggle("active", mode === "1F");
+    document.getElementById("floorBtnGF").classList.toggle("active", mode === "GF");
+    document.getElementById("floorBtnALL").classList.toggle("active", mode === "ALL");
+
+    const labelMap = {
+        "ALL": "View: Full Floorplan (1F + GF)",
+        "1F": "1st Floor — Admin, T&P, Principal & CSE Wing",
+        "GF": "Ground Floor — Entrance & Central Library"
+    };
+    document.getElementById("activeFloorLabel").innerHTML =
+        `<i class="bi bi-compass text-danger me-1"></i> Facing Inward ↑ &nbsp;|&nbsp; ${labelMap[mode]}`;
+
+    resetMapCamera();
+}
+
+function resetMapCamera() {
+    if (currentFloorMode === "1F") {
+        viewBoxState = { x: 8, y: 4, w: 860, h: 405 };
+    } else if (currentFloorMode === "GF") {
+        viewBoxState = { x: 140, y: 340, w: 770, h: 170 };
+    } else {
+        viewBoxState = { x: 0, y: 0, w: 920, h: 515 };
+    }
+    applyViewBox();
+}
+
+function zoomMap(factor) {
+    const newW = Math.min(920, Math.max(280, viewBoxState.w / factor));
+    const newH = Math.min(515, Math.max(160, viewBoxState.h / factor));
+    const dx = (viewBoxState.w - newW) / 2;
+    const dy = (viewBoxState.h - newH) / 2;
+    viewBoxState.x = Math.max(0, Math.min(920 - newW, viewBoxState.x + dx));
+    viewBoxState.y = Math.max(0, Math.min(515 - newH, viewBoxState.y + dy));
+    viewBoxState.w = newW;
+    viewBoxState.h = newH;
+    applyViewBox();
+}
+
+function selectTour(tourKey, autoPlay) {
+    const tour = TOURS[tourKey];
+    if (!tour) return;
+
+    const video = document.getElementById("campusTourVideo");
+    const source = document.getElementById("campusTourSource");
+    const tourChanged = currentTourKey !== tourKey;
+    currentTourKey = tourKey;
+
+    document.getElementById("tour1Btn").classList.toggle("active", tourKey === "tour1");
+    document.getElementById("tour2Btn").classList.toggle("active", tourKey === "tour2");
+
+    const badgeEl = document.getElementById("playerTourBadge");
+    badgeEl.textContent = tour.badge;
+    badgeEl.className = tour.badgeClass;
+    document.getElementById("playerTourTitle").textContent = tour.title;
+    document.getElementById("playerCaption").innerHTML = `<i class="bi bi-info-circle text-primary me-1"></i> ${tour.caption}`;
+
+    if (tourChanged || source.getAttribute("src") !== tour.src) {
+        source.setAttribute("src", tour.src);
+        video.load();
+        video.currentTime = 0;
+    }
+
+    if (autoPlay) {
+        video.play().catch(() => {});
+    }
+}
+
+function replayCurrentTour() {
+    const video = document.getElementById("campusTourVideo");
+    video.currentTime = 0;
+    video.play().catch(() => {});
+}
+
+function getTurnIconClass(instruction) {
+    const t = (instruction || "").toLowerCase();
+    if (t.includes("stair") || t.includes("climb") || t.includes("go down")) return "bi-stairs";
+    if (t.includes("left")) return "bi-arrow-90deg-left";
+    if (t.includes("right")) return "bi-arrow-90deg-right";
+    if (t.includes("already at")) return "bi-flag-fill";
+    return "bi-arrow-up";
+}
+
+function speakInstruction(text) {
+    if (!voiceGuidanceEnabled || !("speechSynthesis" in window) || !text) return;
+    try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.0;
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+    } catch (e) {
+        // Ignore speech synthesis errors on unsupported environments
+    }
+}
+
+function toggleVoiceGuidance() {
+    voiceGuidanceEnabled = !voiceGuidanceEnabled;
+    const btn = document.getElementById("voiceToggleBtn");
+    if (btn) {
+        btn.innerHTML = voiceGuidanceEnabled
+            ? `<i class="bi bi-volume-up-fill"></i>`
+            : `<i class="bi bi-volume-mute-fill"></i>`;
+        btn.title = voiceGuidanceEnabled ? "Voice Guidance On" : "Voice Guidance Off";
+    }
+    if (!voiceGuidanceEnabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    } else if (voiceGuidanceEnabled && currentRouteData && currentRouteData.steps[currentStepIndex]) {
+        speakInstruction(currentRouteData.steps[currentStepIndex].instruction);
+    }
+}
+
+function updateHudForStep(stepIdx, announceVoice = false) {
+    if (!currentRouteData || !currentRouteData.steps.length) return;
+    currentStepIndex = Math.max(0, Math.min(stepIdx, currentRouteData.steps.length - 1));
+    const step = currentRouteData.steps[currentStepIndex];
+
+    document.getElementById("hudStepCounter").textContent =
+        `Step ${step.step_number} of ${currentRouteData.steps.length}`;
+    document.getElementById("hudStepDist").textContent = `${step.distance_meters} m`;
+    document.getElementById("hudInstruction").textContent = step.instruction;
+    document.getElementById("hudTurnIcon").innerHTML = `<i class="bi ${getTurnIconClass(step.instruction)}"></i>`;
+
+    document.querySelectorAll(".indoor-step-item").forEach((el, idx) => {
+        el.classList.toggle("active-step", idx === currentStepIndex);
+    });
+
+    if (announceVoice) {
+        speakInstruction(step.instruction);
+    }
+
+    renderGoogleIndoorMap(currentRouteData.path_nodes.map(n => n.location_id), step.to_id);
+}
+
+function stepNavigation(delta) {
+    stopLiveNavigation();
+    if (!currentRouteData || !currentRouteData.steps.length) return;
+    const nextIdx = Math.max(0, Math.min(currentRouteData.steps.length - 1, currentStepIndex + delta));
+    const step = currentRouteData.steps[nextIdx];
+    if (step && (step.to_id === "LIBRARY" || step.to_id === "LIBRARY_STAIRS_GF")) {
+        setFloorView("GF");
+    } else {
+        setFloorView("ALL");
+    }
+    updateHudForStep(nextIdx, true);
+}
+
+function stopLiveNavigation() {
+    if (liveNavTimer) {
+        clearInterval(liveNavTimer);
+        liveNavTimer = null;
+    }
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+    const btn = document.getElementById("liveNavToggleBtn");
+    if (btn) {
+        btn.innerHTML = `<i class="bi bi-cursor-fill me-1"></i> Start Navigation`;
+        btn.classList.remove("btn-danger");
+        btn.classList.add("btn-warning");
+    }
+}
+
+function toggleLiveNavigation() {
+    if (liveNavTimer) {
+        stopLiveNavigation();
+        return;
+    }
+    if (!currentRouteData || !currentRouteData.steps.length) return;
+
+    const btn = document.getElementById("liveNavToggleBtn");
+    btn.innerHTML = `<i class="bi bi-stop-fill me-1"></i> Stop Nav`;
+    btn.classList.remove("btn-warning");
+    btn.classList.add("btn-danger");
+
+    let idx = 0;
+    const runStep = () => {
+        if (!currentRouteData || idx >= currentRouteData.steps.length) {
+            const destName = currentRouteData?.destination?.location_name || "your destination";
+            stopLiveNavigation();
+            setFloorView("ALL");
+            speakInstruction(`You have arrived at ${destName}.`);
+            return;
+        }
+        updateHudForStep(idx, true);
+        idx++;
+    };
+
+    runStep();
+    liveNavTimer = setInterval(runStep, 2600);
+}
+
+function renderGoogleIndoorMap(activePathIds, activeNavNodeId = null) {
+    const floorLayer = document.getElementById("svgFloorplanLayer");
+    const baseGroup = document.getElementById("svgBaseEdges");
+    const routeGroup = document.getElementById("svgRouteEdges");
+    const pinsGroup = document.getElementById("svgPinsLayer");
+
+    floorLayer.innerHTML = "";
+    baseGroup.innerHTML = "";
+    routeGroup.innerHTML = "";
+    pinsGroup.innerHTML = "";
+
+    // Main Building Shell (1st Floor Layout matching sketch)
+    floorLayer.appendChild(svgEl("rect", {
+        x: 16, y: 6, width: 845, height: 416, rx: 14,
+        fill: "#ffffff", stroke: "#bdc1c6", "stroke-width": 2, filter: "url(#bldgShadow)"
+    }));
+
+    // Ground Floor Library Annex Card (bottom-right)
+    floorLayer.appendChild(svgEl("rect", {
+        x: 604, y: 356, width: 300, height: 142, rx: 14,
+        fill: "#ffffff", stroke: "#bdc1c6", "stroke-width": 2, filter: "url(#bldgShadow)"
+    }));
+    const libZoneLbl = svgEl("text", { x: 618, y: 376, "font-size": "10.5", "font-weight": "700", fill: "#137333" });
+    libZoneLbl.textContent = "GROUND FLOOR — CENTRAL LIBRARY (VIA STAIRS ↓)";
+    floorLayer.appendChild(libZoneLbl);
+
+    // Corridors matching the sketch geometry
+    // 1. Entrance Foyer vertical path
+    floorLayer.appendChild(svgEl("rect", { x: 188, y: 310, width: 44, height: 136, rx: 6, fill: "#f1f3f4" }));
+    // 2. Main Horizontal Corridor (Principal Left <-> CSE Turn <-> Washroom Right)
+    floorLayer.appendChild(svgEl("rect", { x: 62, y: 292, width: 452, height: 34, rx: 6, fill: "#f1f3f4" }));
+    // 3. CSE Vertical Spine Up (212 -> 211 -> 210)
+    floorLayer.appendChild(svgEl("rect", { x: 338, y: 124, width: 36, height: 184, rx: 6, fill: "#f1f3f4" }));
+    // 4. Lower Horizontal CSE Corridor Right (210 -> 209 -> 207 -> 206)
+    floorLayer.appendChild(svgEl("rect", { x: 274, y: 124, width: 480, height: 28, rx: 6, fill: "#f1f3f4" }));
+    // 5. East Vertical Turn Up (204 -> 205)
+    floorLayer.appendChild(svgEl("rect", { x: 722, y: 56, width: 34, height: 96, rx: 6, fill: "#f1f3f4" }));
+    // 6. Upper Horizontal CSE Corridor Left (203 -> 202 -> 201 -> 200 -> 218)
+    floorLayer.appendChild(svgEl("rect", { x: 276, y: 55, width: 480, height: 28, rx: 6, fill: "#f1f3f4" }));
+
+    // Labels for key wings
+    const wingLbl = svgEl("text", { x: 28, y: 26, "font-size": "11", "font-weight": "700", fill: "#1a73e8" });
+    wingLbl.textContent = "1ST FLOOR — ENTRANCE FOYER, PRINCIPAL & CSE U-CORRIDOR";
+    floorLayer.appendChild(wingLbl);
+
+    // Render Room Blocks
+    const destId = activePathIds && activePathIds.length ? activePathIds[activePathIds.length - 1] : null;
+    const startId = activePathIds && activePathIds.length ? activePathIds[0] : null;
+
+    ROOM_BLOCKS.forEach(room => {
+        const isDest = room.id === destId;
+        const isStart = room.id === startId;
+        const g = svgEl("g", { style: "cursor:pointer;" });
+        g.addEventListener("click", () => {
+            stopLiveNavigation();
+            document.getElementById("destRoomSelect").value = room.id;
+            calculateIndoorRoute(false);
+        });
+
+        g.appendChild(svgEl("rect", {
+            x: room.x, y: room.y, width: room.w, height: room.h, rx: 6,
+            fill: room.fill,
+            stroke: isDest ? "#d93025" : (isStart ? "#1a73e8" : room.stroke),
+            "stroke-width": isDest || isStart ? 2.8 : 1.5
+        }));
+
+        const t1 = svgEl("text", {
+            x: room.x + room.w / 2, y: room.sub ? room.y + room.h / 2 - 2 : room.y + room.h / 2 + 4,
+            "text-anchor": "middle", "font-size": "10.5", "font-weight": "800", fill: room.text
+        });
+        t1.textContent = room.label;
+        g.appendChild(t1);
+
+        if (room.sub) {
+            const t2 = svgEl("text", {
+                x: room.x + room.w / 2, y: room.y + room.h / 2 + 11,
+                "text-anchor": "middle", "font-size": "8.2", "font-weight": "600", fill: "#5f6368"
+            });
+            t2.textContent = room.sub;
+            g.appendChild(t2);
+        }
+
+        const title = svgEl("title");
+        title.textContent = `${room.label} ${room.sub} — Click to navigate here`;
+        g.appendChild(title);
+        floorLayer.appendChild(g);
+    });
+
+    // Subtle Base Graph Paths
+    const drawnPairs = new Set();
+    CAMPUS_ROUTES.forEach(edge => {
+        const key = [edge.source_location_id, edge.destination_location_id].sort().join("--");
+        if (drawnPairs.has(key)) return;
+        drawnPairs.add(key);
+        const u = MAP_COORDS[edge.source_location_id];
+        const v = MAP_COORDS[edge.destination_location_id];
+        if (!u || !v) return;
+        const isStairs =
+            (edge.source_location_id === "STAIRS_JUNCTION_1F" && edge.destination_location_id === "LIBRARY_STAIRS_GF") ||
+            (edge.source_location_id === "LIBRARY_STAIRS_GF" && edge.destination_location_id === "STAIRS_JUNCTION_1F");
+        baseGroup.appendChild(svgEl("line", {
+            x1: u.x, y1: u.y, x2: v.x, y2: v.y,
+            stroke: isStairs ? "#f59e0b" : "#dadce0",
+            "stroke-width": isStairs ? 2 : 1.5,
+            "stroke-dasharray": isStairs ? "5 4" : "none"
+        }));
+    });
+
+    // Google Maps Blue Shortest-Path Polyline
+    if (activePathIds && activePathIds.length > 1) {
+        const pts = activePathIds.map(id => MAP_COORDS[id]).filter(Boolean);
+        if (pts.length > 1) {
+            const pointsStr = pts.map(p => `${p.x},${p.y}`).join(" ");
+            routeGroup.appendChild(svgEl("polyline", {
+                points: pointsStr, fill: "none",
+                stroke: "#1557b0", "stroke-width": 8.5,
+                "stroke-linecap": "round", "stroke-linejoin": "round"
+            }));
+            routeGroup.appendChild(svgEl("polyline", {
+                points: pointsStr, fill: "none",
+                stroke: "#1a73e8", "stroke-width": 5,
+                "stroke-linecap": "round", "stroke-linejoin": "round"
+            }));
+            routeGroup.appendChild(svgEl("polyline", {
+                points: pointsStr, fill: "none",
+                stroke: "#ffffff", "stroke-width": 2,
+                "stroke-linecap": "round", "stroke-linejoin": "round",
+                "class": "route-path-line", opacity: "0.9"
+            }));
+        }
+    }
+
+    // Start Pin (Google Blue Pulsing Location Dot)
+    if (startId && MAP_COORDS[startId]) {
+        const s = MAP_COORDS[startId];
+        pinsGroup.appendChild(svgEl("circle", { cx: s.x, cy: s.y, r: 9, fill: "#1a73e8", class: "gps-pulse-ring" }));
+        pinsGroup.appendChild(svgEl("circle", { cx: s.x, cy: s.y, r: 7, fill: "#1a73e8", stroke: "#ffffff", "stroke-width": 2.5 }));
+        const stLbl = svgEl("text", { x: s.x, y: s.y + 3, "text-anchor": "middle", "font-size": "8", "font-weight": "800", fill: "#ffffff" });
+        stLbl.textContent = "A";
+        pinsGroup.appendChild(stLbl);
+    }
+
+    // Destination Pin (Classic Google Maps Red Teardrop Marker)
+    if (destId && MAP_COORDS[destId]) {
+        const d = MAP_COORDS[destId];
+        pinsGroup.appendChild(svgEl("path", {
+            d: `M ${d.x} ${d.y} C ${d.x - 10} ${d.y - 12}, ${d.x - 12} ${d.y - 24}, ${d.x} ${d.y - 24} C ${d.x + 12} ${d.y - 24}, ${d.x + 10} ${d.y - 12}, ${d.x} ${d.y} Z`,
+            fill: "#ea4335", stroke: "#ffffff", "stroke-width": 1.8
+        }));
+        pinsGroup.appendChild(svgEl("circle", { cx: d.x, cy: d.y - 15, r: 4, fill: "#ffffff" }));
+    }
+
+    // Live Navigation Walker Puck
+    if (activeNavNodeId && MAP_COORDS[activeNavNodeId]) {
+        const p = MAP_COORDS[activeNavNodeId];
+        pinsGroup.appendChild(svgEl("circle", { cx: p.x, cy: p.y, r: 12, fill: "#0f766e", opacity: "0.28" }));
+        pinsGroup.appendChild(svgEl("circle", { cx: p.x, cy: p.y, r: 7, fill: "#0f766e", stroke: "#ffffff", "stroke-width": 2.5 }));
+    }
+}
+
+async function calculateIndoorRoute(startLiveNav) {
+    stopLiveNavigation();
+    const startId = document.getElementById("startRoomSelect").value;
+    const destId = document.getElementById("destRoomSelect").value;
+
+    document.querySelectorAll(".room-quick-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.loc === destId);
+    });
+
+    try {
+        const res = await fetch(`/api/navigate?from=${encodeURIComponent(startId)}&to=${encodeURIComponent(destId)}`);
+        const data = await res.json();
+        if (!res.ok || !data.found) {
+            document.getElementById("indoorStepsContainer").innerHTML =
+                `<div class="alert alert-warning mb-0 small">${data.error || "Unable to compute route."}</div>`;
+            return;
+        }
+
+        currentRouteData = data;
+        document.getElementById("routeHeaderText").textContent =
+            `${data.source.location_name} → ${data.destination.location_name}`;
+        document.getElementById("routeDistanceBadge").textContent = `${data.total_distance_meters} m`;
+        document.getElementById("routeTimeBadge").textContent = `~${data.estimated_walk_seconds} sec walk`;
+        document.getElementById("routeFloorBadge").textContent =
+            data.floor_changes === 0 ? "Same Floor" : `${data.floor_changes} Stair Transition`;
+
+        const stepsContainer = document.getElementById("indoorStepsContainer");
+        stepsContainer.innerHTML = "";
+        data.steps.forEach((step, idx) => {
+            const div = document.createElement("div");
+            div.className = `indoor-step-item ${step.is_stairs ? "stairs-step" : ""}`;
+            const floorBadge = step.is_stairs
+                ? `<span class="badge bg-warning text-dark ms-1">${step.floor_from === 0 ? "Ground → 1st Floor" : "1st Floor → Ground"}</span>`
+                : "";
+            div.innerHTML = `
+                <span class="indoor-step-num">${step.step_number}</span>
+                <div class="flex-grow-1 small">
+                    <div class="fw-semibold text-dark">${step.instruction} ${floorBadge}</div>
+                    <div class="text-muted" style="font-size: 0.76rem;">
+                        ${step.from_name} → ${step.to_name} (${step.distance_meters} m)
+                    </div>
+                </div>
+            `;
+            div.addEventListener("click", () => {
+                stopLiveNavigation();
+                updateHudForStep(idx);
+            });
+            stepsContainer.appendChild(div);
+        });
+
+        setFloorView("ALL");
+        updateHudForStep(0);
+
+        document.getElementById("destSummaryTitle").textContent =
+            `${data.destination.location_name} (${data.total_distance_meters} m • ~${data.estimated_walk_seconds} sec)`;
+        document.getElementById("destSummaryBody").innerHTML =
+            `${data.destination.description} <br><span class="text-primary fw-semibold">Recommended Video: ${data.recommended_tour === "tour2" ? "Tour 2 (Way to Library)" : "Tour 1 (Full Department Tour)"}</span>`;
+
+        const qrInput = document.getElementById("qrCheckpointUrl");
+        if (qrInput) {
+            qrInput.value = `${window.location.origin}/explore?from=${encodeURIComponent(startId)}&to=${encodeURIComponent(destId)}`;
+        }
+
+        if (data.recommended_tour && currentTourKey !== data.recommended_tour) {
+            selectTour(data.recommended_tour, false);
+        }
+
+        if (startLiveNav) {
+            toggleLiveNavigation();
+        }
+    } catch (err) {
+        console.error("Indoor route error:", err);
+    }
+}
+
+function pickDestination(locId, btnEl) {
+    document.getElementById("destRoomSelect").value = locId;
+    document.querySelectorAll(".room-quick-btn").forEach(btn => btn.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    calculateIndoorRoute(false);
+}
+
+function swapIndoorLocations() {
+    const startEl = document.getElementById("startRoomSelect");
+    const destEl = document.getElementById("destRoomSelect");
+    const tmp = startEl.value;
+    startEl.value = destEl.value;
+    destEl.value = tmp;
+    calculateIndoorRoute(false);
+}
+
+function copyQrCheckpointUrl() {
+    const input = document.getElementById("qrCheckpointUrl");
+    const btn = document.getElementById("copyQrLinkBtn");
+    if (!input || !input.value) return;
+    navigator.clipboard?.writeText(input.value).catch(() => {
+        input.select();
+        document.execCommand("copy");
+    });
+    if (btn) {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = old; }, 1500);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const svg = document.getElementById("indoorCampusMap");
+    svg.addEventListener("mousedown", (e) => {
+        if (e.target.closest("g[style*='cursor:pointer']")) return;
+        isPanning = true;
+        panStart = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener("mousemove", (e) => {
+        if (!isPanning) return;
+        const rect = svg.getBoundingClientRect();
+        const scaleX = viewBoxState.w / rect.width;
+        const scaleY = viewBoxState.h / rect.height;
+        const dx = (panStart.x - e.clientX) * scaleX;
+        const dy = (panStart.y - e.clientY) * scaleY;
+        panStart = { x: e.clientX, y: e.clientY };
+        viewBoxState.x = Math.max(0, Math.min(920 - viewBoxState.w, viewBoxState.x + dx));
+        viewBoxState.y = Math.max(0, Math.min(515 - viewBoxState.h, viewBoxState.y + dy));
+        applyViewBox();
+    });
+    window.addEventListener("mouseup", () => { isPanning = false; });
+
+    // QR Checkpoint URL query parameter support (?from=ROOM_201&to=LIBRARY)
+    const params = new URLSearchParams(window.location.search);
+    const fromParam = params.get("from");
+    const toParam = params.get("to");
+    const startSelect = document.getElementById("startRoomSelect");
+    const destSelect = document.getElementById("destRoomSelect");
+
+    if (fromParam && [...startSelect.options].some(o => o.value === fromParam)) {
+        startSelect.value = fromParam;
+    }
+    if (toParam && [...destSelect.options].some(o => o.value === toParam)) {
+        destSelect.value = toParam;
+    } else {
+        const hash = window.location.hash.toLowerCase();
+        if (hash === "#csehod" || hash === "#dean") {
+            destSelect.value = "ROOM_200";
+        } else if (hash === "#principal" || hash === "#director") {
+            destSelect.value = "PRINCIPAL_CABIN";
+        } else if (hash === "#library") {
+            destSelect.value = "LIBRARY";
+        }
+    }
+
+    calculateIndoorRoute(false);
+});
+</script>
+{% endblock %}

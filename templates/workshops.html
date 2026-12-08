@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Workshops &amp; Technical Events - STJIT NAVI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">Campus Events &amp; Upskilling</span>
+        <h1 class="fw-bold text-dark mt-2">Workshops &amp; Technical Symposiums</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Practical hands-on bootcamps, coding hackathons, and guest lectures hosted at STJIT's high-tech seminar halls and labs.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Workshop 1: Software Engineering & Systems Bootcamp -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 border overflow-hidden">
+                <div class="p-3 bg-primary text-white d-flex justify-content-between align-items-center">
+                    <span class="badge bg-warning text-dark fw-bold">CSE Dept</span>
+                    <small><i class="bi bi-calendar3 me-1"></i> Upcoming</small>
+                </div>
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-2">Hands-on Algorithms &amp; Software Engineering Bootcamp</h5>
+                        <p class="text-secondary small mb-3">
+                            3-day intensive workshop on Data Structures, System Design, and Modern Databases hosted in the Systems &amp; Programming Lab.
+                        </p>
+                        <div class="small text-muted mb-3">
+                            <div><i class="bi bi-geo-alt text-primary me-1"></i> <strong>Venue:</strong> Room 110 (Systems Lab), Main Block</div>
+                            <div><i class="bi bi-people text-success me-1"></i> <strong>Target:</strong> 3rd &amp; 4th Year Students</div>
+                        </div>
+                    </div>
+                    <div class="border-top pt-3">
+                        <a href="{{ url_for('contact') }}" class="btn btn-sm btn-outline-primary w-100">Enquire / Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workshop 2: Full-Stack Web Development -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 border overflow-hidden">
+                <div class="p-3 bg-secondary text-white d-flex justify-content-between align-items-center">
+                    <span class="badge bg-light text-dark fw-bold">CSE &amp; ISE</span>
+                    <small><i class="bi bi-calendar3 me-1"></i> Annual Event</small>
+                </div>
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-2">Full-Stack Web Dev &amp; Cloud Deployment</h5>
+                        <p class="text-secondary small mb-3">
+                            Building responsive modern web applications with Flask, Node, and Docker containerization.
+                        </p>
+                        <div class="small text-muted mb-3">
+                            <div><i class="bi bi-geo-alt text-primary me-1"></i> <strong>Venue:</strong> Computer Lab 1 &amp; Cloud Lab</div>
+                            <div><i class="bi bi-people text-success me-1"></i> <strong>Target:</strong> All Engineering Branches</div>
+                        </div>
+                    </div>
+                    <div class="border-top pt-3">
+                        <a href="{{ url_for('contact') }}" class="btn btn-sm btn-outline-primary w-100">Enquire / Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workshop 3: IoT & Embedded Systems -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 border overflow-hidden">
+                <div class="p-3 bg-dark text-white d-flex justify-content-between align-items-center">
+                    <span class="badge bg-info text-dark fw-bold">ECE &amp; Mech</span>
+                    <small><i class="bi bi-calendar3 me-1"></i> Hands-on</small>
+                </div>
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-2">Robotics &amp; IoT Hardware Interfacing</h5>
+                        <p class="text-secondary small mb-3">
+                            Microcontroller programming, sensor integration, and wireless data streaming over MQTT.
+                        </p>
+                        <div class="small text-muted mb-3">
+                            <div><i class="bi bi-geo-alt text-primary me-1"></i> <strong>Venue:</strong> Embedded Systems Lab</div>
+                            <div><i class="bi bi-people text-success me-1"></i> <strong>Target:</strong> All Semester Students</div>
+                        </div>
+                    </div>
+                    <div class="border-top pt-3">
+                        <a href="{{ url_for('contact') }}" class="btn btn-sm btn-outline-primary w-100">Enquire / Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

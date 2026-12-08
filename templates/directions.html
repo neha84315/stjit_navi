@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Find Location &amp; Directions to STJIT - Google Maps{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <span class="section-tag">External Arrival</span>
+        <h1 class="fw-bold text-dark mt-2">Directions to STJIT College (Google Maps)</h1>
+        <p class="text-secondary max-w-700 mx-auto">
+            Plan your journey to <strong>S.T.J. Institute of Technology, Ranebennur</strong> from any city, railway station, or bus terminal.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Directions Generator Column -->
+        <div class="col-lg-5">
+            <div class="directions-card">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-geo-alt-fill text-danger fs-4"></i>
+                    <h4 class="fw-bold text-dark mb-0">Navigate to STJIT</h4>
+                </div>
+                <p class="text-secondary small mb-4">
+                    Enter your current town, city, or hub to generate instant Google Maps turn-by-turn driving or transit navigation to the STJIT campus gate.
+                </p>
+
+                <!-- Form Controls -->
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Starting Point (Your Location)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-geo"></i></span>
+                        <input type="text" id="startLocationInput" class="form-control" placeholder="Enter starting city or landmark...">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <button id="calcDirectionsBtn" class="btn btn-primary-gradient w-100 mb-2">
+                        <i class="bi bi-map-fill me-1"></i> Get Google Maps Route
+                    </button>
+                    <button id="useGpsBtn" class="btn btn-outline-secondary w-100 btn-sm">
+                        <i class="bi bi-crosshair me-1"></i> Detect My Current GPS Location
+                    </button>
+                </div>
+
+                <!-- Quick Pick Hubs -->
+                <div class="border-top pt-3">
+                    <h6 class="small fw-bold text-muted mb-2 text-uppercase">Popular Transit Hubs:</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-sm btn-light border" onclick="setOriginAndGo('Ranebennur Railway Station')">
+                            <i class="bi bi-train-front text-info me-1"></i> Railway Station (3.5 km)
+                        </button>
+                        <button class="btn btn-sm btn-light border" onclick="setOriginAndGo('Ranebennur KSRTC Bus Stand')">
+                            <i class="bi bi-bus-front text-warning me-1"></i> KSRTC Bus Stand (2.8 km)
+                        </button>
+                        <button class="btn btn-sm btn-light border" onclick="setOriginAndGo('Haveri, Karnataka')">
+                            Haveri (35 km)
+                        </button>
+                        <button class="btn btn-sm btn-light border" onclick="setOriginAndGo('Davangere, Karnataka')">
+                            Davangere (40 km)
+                        </button>
+                        <button class="btn btn-sm btn-light border" onclick="setOriginAndGo('Hubballi, Karnataka')">
+                            Hubballi (105 km)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- College Address Summary -->
+                <div class="bg-light p-3 rounded-3 mt-4 small text-secondary">
+                    <strong class="d-block text-dark mb-1"><i class="bi bi-pin-map text-primary me-1"></i> Destination Details:</strong>
+                    S.T.J. Institute of Technology<br>
+                    PB Road, Bypass, Ranebennur, Haveri Dist, Karnataka 581115<br>
+                    <strong>GPS Coordinates:</strong> 14.6186° N, 75.6268° E
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Maps Embed & Travel Guide -->
+        <div class="col-lg-7">
+            <div class="map-frame-wrapper mb-4">
+                <!-- Clean Official Google Maps Location -->
+                <iframe 
+                    title="STJIT Google Maps Location"
+                    src="https://maps.google.com/maps?q=S.T.J.+Institute+of+Technology+Ranebennur&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="420" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Transit Advice Card -->
+            <div class="card border-0 bg-white shadow-sm rounded-4 p-4 border">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-info-circle text-primary me-2"></i> Travel Guidance for Visitors</h5>
+                <div class="row g-3 text-secondary small">
+                    <div class="col-md-4">
+                        <div class="p-2 border rounded-2 h-100">
+                            <strong class="d-block text-dark mb-1"><i class="bi bi-car-front text-success me-1"></i> By Road</strong>
+                            STJIT is conveniently located right beside NH-48 (PB Road Bypass). Auto-rickshaws and local town buses are frequently available.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-2 border rounded-2 h-100">
+                            <strong class="d-block text-dark mb-1"><i class="bi bi-train-front text-primary me-1"></i> By Train</strong>
+                            Ranebennur (RNR) is a major South Western Railway station on the Bengaluru-Hubballi corridor with frequent express trains.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-2 border rounded-2 h-100">
+                            <strong class="d-block text-dark mb-1"><i class="bi bi-airplane text-warning me-1"></i> By Air</strong>
+                            The nearest domestic airport is Hubballi Airport (HBX), situated approximately 110 km north along the expressway.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function setOriginAndGo(place) {
+    document.getElementById('startLocationInput').value = place;
+    document.getElementById('calcDirectionsBtn').click();
+}
+</script>
+{% endblock %}

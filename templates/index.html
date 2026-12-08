@@ -1,0 +1,643 @@
+{% extends "base.html" %}
+
+{% block title %}STJIT Navi - Smart Campus Navigation System
+<!-- ========================================================
+     INSTITUTIONAL LEADERSHIP PROFILES (Director, Principal, Dean)
+     ======================================================== -->
+<section class="container my-5" id="leadership">
+    <div class="section-heading-divider">
+        <span><i class="bi bi-people-fill text-primary"></i> Institutional Leadership</span>
+    </div>
+    <div class="text-center mb-4">
+        <p class="text-secondary small max-w-700 mx-auto">
+            Meet the visionary administrative council guiding S.T.J. Institute of Technology towards excellence in technical pedagogy, research innovations, and industry collaborations.
+        </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <!-- 2. DIRECTOR'S PROFILE (User Requirement #2) -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 leadership-card overflow-hidden">
+                <div class="leadership-img-frame">
+                    <img src="{{ url_for('static', filename='images/director_profile.jpg') }}" alt="Guthi Jambunath - Director, STJIT" class="leadership-photo">
+                    <span class="leadership-role-tag bg-primary">Director's Office</span>
+                </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="fw-bold text-dark mb-1">Guthi Jambunath</h4>
+                    <div class="text-primary fw-semibold small mb-2">Director, STJIT</div>
+                    <p class="text-secondary small mb-3 flex-grow-1">
+                        Spearheading institutional expansion, cutting-edge campus infrastructure, and strategic industry collaborations to empower STJIT engineering graduates for global careers.
+                    </p>
+                    <div class="border-top pt-3 mt-auto">
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <span>Floor 2, Administrative Executive Suite</span>
+                        </div>
+                        <a href="{{ url_for('explore_campus') }}#director" class="btn btn-sm btn-outline-primary w-100">
+                            <i class="bi bi-compass me-1"></i> Navigate to Director's Office
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PRINCIPAL'S PROFILE (User Requirement #3) -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 leadership-card overflow-hidden">
+                <div class="leadership-img-frame">
+                    <img src="{{ url_for('static', filename='images/principal_profile.jpg') }}" alt="Dr. Maheshwarappa B. - Principal, STJIT" class="leadership-photo">
+                    <span class="leadership-role-tag bg-danger">Principal's Office</span>
+                </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="fw-bold text-dark mb-1">Dr. Maheshwarappa. B.</h4>
+                    <div class="text-primary fw-semibold small mb-2">Principal, STJIT</div>
+                    <p class="text-secondary small mb-3 flex-grow-1">
+                        Fostering academic rigor, student mentorship, faculty research publications, VTU university rankings, and student innovation labs across all engineering disciplines.
+                    </p>
+                    <div class="border-top pt-3 mt-auto">
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <span>Floor 2, Principal's Cabin (Room 201)</span>
+                        </div>
+                        <a href="{{ url_for('explore_campus') }}#principal" class="btn btn-sm btn-outline-danger w-100">
+                            <i class="bi bi-compass me-1"></i> Navigate to Principal's Cabin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. DEAN'S PROFILE (User Requirement #4) -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 leadership-card overflow-hidden">
+                <div class="leadership-img-frame">
+                    <img src="{{ url_for('static', filename='images/dean_profile.jpg') }}" alt="Prof. Parameshwarappa C M - Dean / HOD CSE" class="leadership-photo">
+                    <span class="leadership-role-tag bg-success">Dean / CSE HOD</span>
+                </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="fw-bold text-dark mb-1">Prof. Parameshwarappa C M</h4>
+                    <div class="text-primary fw-semibold small mb-2">Dean &amp; HOD, Dept. of Computer Science &amp; Engg.</div>
+                    <p class="text-secondary small mb-3 flex-grow-1">
+                        Guiding curriculum innovation, CSE &amp; ISE computing labs, software development incubators, and student capstone projects including the STJIT NAVI system.
+                    </p>
+                    <div class="border-top pt-3 mt-auto">
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <span>Floor 2, CSE Department Wing (Room 208)</span>
+                        </div>
+                        <a href="{{ url_for('explore_campus') }}#csehod" class="btn btn-sm btn-outline-success w-100">
+                            <i class="bi bi-compass me-1"></i> Navigate to Dean / CSE HOD Office
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     1. LARGE GRADUATION DAY 2026–2027 SECTION & GALLERY
+     ======================================================== -->
+<section class="container my-5" id="graduation">
+    <div class="section-heading-divider">
+        <span><i class="bi bi-mortarboard-fill text-warning"></i> Graduation Day 2026–2027</span>
+    </div>
+
+    <!-- Featured Convocation Hero Card -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="position-relative grad-banner-container" data-bs-toggle="modal" data-bs-target="#gradLightboxModal" role="button" title="Click to view full high-resolution Convocation photograph">
+            <img src="{{ url_for('static', filename='images/graduation_day_2026_2027.jpg') }}" alt="STJIT Graduation Day 2026-2027" class="w-100 grad-banner-img">
+            <div class="grad-banner-overlay d-flex flex-column justify-content-between p-3 p-md-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-warning text-dark px-3 py-2 fw-bold">
+                        <i class="bi bi-mortarboard-fill me-1"></i> Convocation Ceremony 2026–2027
+                    </span>
+                    <span class="badge bg-dark bg-opacity-75 text-white px-3 py-2">
+                        <i class="bi bi-arrows-fullscreen me-1"></i> Click to Zoom
+                    </span>
+                </div>
+                <div class="text-white">
+                    <h3 class="fw-bold mb-1" style="text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Annual Graduation Day &amp; Convocation Ceremony</h3>
+                    <p class="small text-white-50 mb-0" style="text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Celebrating the graduating batch of engineers in front of the grand STJIT campus portico</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ceremony Metrics Strip -->
+        <div class="card-body bg-light p-3 border-top">
+            <div class="row g-2 text-center">
+                <div class="col-6 col-md-3 border-end">
+                    <div class="fs-3 fw-bold text-primary">650+</div>
+                    <div class="text-secondary small fw-semibold">Graduates Conferred</div>
+                </div>
+                <div class="col-6 col-md-3 border-end">
+                    <div class="fs-3 fw-bold text-success">96.4%</div>
+                    <div class="text-secondary small fw-semibold">Placement Rate</div>
+                </div>
+                <div class="col-6 col-md-3 border-end">
+                    <div class="fs-3 fw-bold text-warning">18</div>
+                    <div class="text-secondary small fw-semibold">VTU Gold Medals &amp; Ranks</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="fs-3 fw-bold text-danger">45+</div>
+                    <div class="text-secondary small fw-semibold">Top MNC Recruiters</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Highlights Grid -->
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-award-fill text-warning fs-4"></i>
+                    <h6 class="fw-bold mb-0">Ceremonial Procession &amp; Robes</h6>
+                </div>
+                <p class="text-secondary small mb-0">
+                    Graduating engineers adorned in ceremonial black convocation gowns and distinctive royal blue STJIT stoles with faculty in academic regalia.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-megaphone-fill text-primary fs-4"></i>
+                    <h6 class="fw-bold mb-0">Director &amp; Presidential Keynote</h6>
+                </div>
+                <p class="text-secondary small mb-0">
+                    Inspiring convocation address encouraging engineers to pioneer ethical, high-impact societal solutions in software engineering, power systems, and automation.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-trophy-fill text-success fs-4"></i>
+                    <h6 class="fw-bold mb-0">Dean's Honor Roll &amp; Medals</h6>
+                </div>
+                <p class="text-secondary small mb-0">
+                    Conferring degrees and university ranks to top performers across Computer Science, Information Science, Electronics, Electrical, and Mechanical departments.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Modal for Graduation Day -->
+<div class="modal fade" id="gradLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-dark border-0 rounded-4 overflow-hidden">
+            <div class="modal-header border-0 py-2 px-3 text-white">
+                <h6 class="modal-title fw-bold">🎓 STJIT Graduation Day 2026–2027 • High Resolution View</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0 text-center bg-black">
+                <img src="{{ url_for('static', filename='images/graduation_day_2026_2027.jpg') }}" alt="Graduation Day Full View" class="img-fluid" style="max-height: 80vh; object-fit: contain;">
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block content %}
+<!-- ========================================================
+     1. HERO BANNER (MATCHING EXACT UPLOADED MOCKUP)
+     ======================================================== -->
+<section class="hero-banner-custom">
+    <div class="container">
+        <div class="hero-content-wrapper">
+            <div class="hero-lead-text">Welcome to</div>
+            <h1 class="hero-brand-title">STJIT Navi</h1>
+            <div class="hero-brand-subtitle">Smart Navigation for Students &amp; Visitors</div>
+            <p class="hero-description">
+                Find your way easily across the campus —<br>
+                from outside the college to every department inside.
+            </p>
+
+            <div class="hero-buttons-group">
+                <a href="{{ url_for('explore_campus') }}" class="btn-hero-solid">
+                    <i class="bi bi-cursor-fill"></i> Navigate Campus
+                </a>
+                <a href="{{ url_for('about') }}" class="btn-hero-outline">
+                    Explore Our College
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     2. "OUR FEATURES" SECTION (MATCHING EXACT 4-CARD DESIGN)
+     ======================================================== -->
+<section class="container my-5">
+    <div class="section-heading-divider">
+        <span>Our Features</span>
+    </div>
+
+    <div class="row g-3">
+        <!-- Feature 1: Outside Navigation -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a href="{{ url_for('directions') }}" class="feature-mockup-card">
+                <div class="feature-icon-box">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                    <div class="feature-card-title">Outside Navigation</div>
+                    <div class="feature-card-desc">Get directions to STJIT from any city</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Feature 2: Inside Campus Navigation -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a href="{{ url_for('explore_campus') }}" class="feature-mockup-card">
+                <div class="feature-icon-box navy">
+                    <i class="bi bi-building-columns-fill"></i>
+                </div>
+                <div>
+                    <div class="feature-card-title">Inside Campus Navigation</div>
+                    <div class="feature-card-desc">Find departments, labs and rooms</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Feature 3: AI Assistant -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a href="javascript:void(0)" onclick="document.getElementById('aiToggleBtn').click()" class="feature-mockup-card">
+                <div class="feature-icon-box">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <div>
+                    <div class="feature-card-title">AI Assistant</div>
+                    <div class="feature-card-desc">Ask anything, get easy navigation help</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Feature 4: Fast & Smart -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a href="{{ url_for('explore_campus') }}" class="feature-mockup-card">
+                <div class="feature-icon-box">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+                <div>
+                    <div class="feature-card-title">Fast &amp; Smart</div>
+                    <div class="feature-card-desc">Reach your destination quickly</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     3. "QUICK LINKS" SECTION (MATCHING EXACT 8-CARD CONTAINER)
+     ======================================================== -->
+<section class="container my-5">
+    <div class="section-heading-divider">
+        <span><i class="bi bi-link-45deg"></i> Quick Links</span>
+    </div>
+
+    <div class="quick-links-container">
+        <div class="row g-2 g-md-3">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="{{ url_for('about') }}" class="quick-link-btn">
+                    <i class="bi bi-house-door"></i>
+                    <span>About STJIT</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="{{ url_for('admissions') }}" class="quick-link-btn">
+                    <i class="bi bi-mortarboard"></i>
+                    <span>Admissions</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="{{ url_for('courses') }}" class="quick-link-btn">
+                    <i class="bi bi-book"></i>
+                    <span>Courses</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="{{ url_for('faculty') }}" class="quick-link-btn">
+                    <i class="bi bi-people"></i>
+                    <span>Faculty</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="{{ url_for('placements') }}" class="quick-link-btn">
+                    <i class="bi bi-trophy"></i>
+                    <span>Placements</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="{{ url_for('workshops') }}" class="quick-link-btn">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>Workshops</span>
+                </a>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="{{ url_for('contact') }}" class="quick-link-btn">
+                    <i class="bi bi-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+
+            <div class="col-12 col-sm-4 col-md-3 col-lg-custom col-lg">
+                <a href="http://stjit.ac.in" target="_blank" class="quick-link-btn highlighted">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    <span>College Website</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     4. CSE DEPARTMENT & CAMPUS NAVIGATION SPOTLIGHT
+     ======================================================== -->
+<section class="container my-5">
+    <div class="row g-4 align-items-stretch">
+        <!-- CSE Department Spotlight -->
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 p-lg-5" style="border: 1.5px solid #d4e7f8 !important; background: #ffffff;">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="badge bg-primary mb-2">Key Department Focus</span>
+                        <h3 class="fw-bold text-dark mb-1">Computer Science &amp; Engineering</h3>
+                        <p class="text-secondary small mb-0">HOD: Dr. S. C. Hiremath • Main Block, 1st Floor</p>
+                    </div>
+                    <div class="bg-primary-subtle text-primary p-3 rounded-circle">
+                        <i class="bi bi-cpu-fill fs-3"></i>
+                    </div>
+                </div>
+                <p class="text-secondary small mb-3">
+                    The flagship department equipped with 6 advanced computer laboratories including Systems &amp; Programming Lab, Cloud &amp; Web Tech Lab, and centralized Seminar Hall.
+                </p>
+                <div class="row g-2 mb-4">
+                    <div class="col-6">
+                        <div class="p-2 border rounded-3 bg-light small">
+                            <strong><i class="bi bi-pc-display text-primary me-1"></i> Systems &amp; Prog. Lab</strong>
+                            <div class="text-muted" style="font-size: 0.75rem;">Room 110 (1st Floor)</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 border rounded-3 bg-light small">
+                            <strong><i class="bi bi-laptop text-primary me-1"></i> Computer Lab 1</strong>
+                            <div class="text-muted" style="font-size: 0.75rem;">Room 108 (1st Floor)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-auto">
+                    <a href="{{ url_for('departments') }}#dept-CSE" class="btn btn-sm btn-outline-primary">
+                        View CSE Department Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outside Google Maps Live Reach -->
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 p-lg-5" style="border: 1.5px solid #d4e7f8 !important; background: #ffffff;">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="badge bg-success mb-2">Outside Navigation</span>
+                        <h3 class="fw-bold text-dark mb-1">Reach STJIT Campus</h3>
+                        <p class="text-secondary small mb-0">PB Road, Bypass, Ranebennur, Karnataka</p>
+                    </div>
+                    <div class="bg-success-subtle text-success p-3 rounded-circle">
+                        <i class="bi bi-geo-alt-fill fs-3"></i>
+                    </div>
+                </div>
+                <p class="text-secondary small mb-3">
+                    STJIT is easily accessible from any location via NH-48. Click below to launch Google Maps driving directions from your current GPS position.
+                </p>
+                <div class="border rounded-3 overflow-hidden mb-3" style="height: 120px;">
+                    <iframe 
+                        title="STJIT Map View"
+                        src="https://maps.google.com/maps?q=S.T.J.+Institute+of+Technology+Ranebennur&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <div class="mt-auto d-flex gap-2">
+                    <a href="{{ url_for('directions') }}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-map-fill me-1"></i> Open Google Maps Router
+                    </a>
+                    <a href="{{ url_for('explore_campus') }}" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-compass me-1"></i> Indoor Campus Staging
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     INSTITUTIONAL LEADERSHIP PROFILES (Director, Principal, Dean)
+     ======================================================== -->
+<section class="container my-5" id="leadership">
+    <div class="section-heading-divider">
+        <span><i class="bi bi-people-fill text-primary"></i> Institutional Leadership</span>
+    </div>
+    <div class="text-center mb-4">
+        <p class="text-secondary small max-w-700 mx-auto">
+            Meet the visionary administrative council guiding S.T.J. Institute of Technology towards excellence in technical pedagogy, research innovations, and industry collaborations.
+        </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <!-- 2. DIRECTOR'S PROFILE (User Requirement #2) -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 leadership-card overflow-hidden">
+                <div class="leadership-img-frame">
+                    <img src="{{ url_for('static', filename='images/director_profile.jpg') }}" alt="Guthi Jambunath - Director, STJIT" class="leadership-photo">
+                    <span class="leadership-role-tag bg-primary">Director's Office</span>
+                </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="fw-bold text-dark mb-1">Guthi Jambunath</h4>
+                    <div class="text-primary fw-semibold small mb-2">Director, STJIT</div>
+                    <p class="text-secondary small mb-3 flex-grow-1">
+                        Spearheading institutional expansion, cutting-edge campus infrastructure, and strategic industry collaborations to empower STJIT engineering graduates for global careers.
+                    </p>
+                    <div class="border-top pt-3 mt-auto">
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <span>Floor 2, Administrative Executive Suite</span>
+                        </div>
+                        <a href="{{ url_for('explore_campus') }}#director" class="btn btn-sm btn-outline-primary w-100">
+                            <i class="bi bi-compass me-1"></i> Navigate to Director's Office
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PRINCIPAL'S PROFILE (User Requirement #3) -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 leadership-card overflow-hidden">
+                <div class="leadership-img-frame">
+                    <img src="{{ url_for('static', filename='images/principal_profile.jpg') }}" alt="Dr. Maheshwarappa B. - Principal, STJIT" class="leadership-photo">
+                    <span class="leadership-role-tag bg-danger">Principal's Office</span>
+                </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="fw-bold text-dark mb-1">Dr. Maheshwarappa. B.</h4>
+                    <div class="text-primary fw-semibold small mb-2">Principal, STJIT</div>
+                    <p class="text-secondary small mb-3 flex-grow-1">
+                        Fostering academic rigor, student mentorship, faculty research publications, VTU university rankings, and student innovation labs across all engineering disciplines.
+                    </p>
+                    <div class="border-top pt-3 mt-auto">
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <span>Floor 2, Principal's Cabin (Room 201)</span>
+                        </div>
+                        <a href="{{ url_for('explore_campus') }}#principal" class="btn btn-sm btn-outline-danger w-100">
+                            <i class="bi bi-compass me-1"></i> Navigate to Principal's Cabin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. DEAN'S PROFILE (User Requirement #4) -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 leadership-card overflow-hidden">
+                <div class="leadership-img-frame">
+                    <img src="{{ url_for('static', filename='images/dean_profile.jpg') }}" alt="Prof. Parameshwarappa C M - Dean / HOD CSE" class="leadership-photo">
+                    <span class="leadership-role-tag bg-success">Dean / CSE HOD</span>
+                </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="fw-bold text-dark mb-1">Prof. Parameshwarappa C M</h4>
+                    <div class="text-primary fw-semibold small mb-2">Dean &amp; HOD, Dept. of Computer Science &amp; Engg.</div>
+                    <p class="text-secondary small mb-3 flex-grow-1">
+                        Guiding curriculum innovation, CSE &amp; ISE computing labs, software development incubators, and student capstone projects including the STJIT NAVI system.
+                    </p>
+                    <div class="border-top pt-3 mt-auto">
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <span>Floor 2, CSE Department Wing (Room 208)</span>
+                        </div>
+                        <a href="{{ url_for('explore_campus') }}#csehod" class="btn btn-sm btn-outline-success w-100">
+                            <i class="bi bi-compass me-1"></i> Navigate to Dean / CSE HOD Office
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     1. LARGE GRADUATION DAY 2026–2027 SECTION & GALLERY
+     ======================================================== -->
+<section class="container my-5" id="graduation">
+    <div class="section-heading-divider">
+        <span><i class="bi bi-mortarboard-fill text-warning"></i> Graduation Day 2026–2027</span>
+    </div>
+
+    <!-- Featured Convocation Hero Card -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="position-relative grad-banner-container" data-bs-toggle="modal" data-bs-target="#gradLightboxModal" role="button" title="Click to view full high-resolution Convocation photograph">
+            <img src="{{ url_for('static', filename='images/graduation_day_2026_2027.jpg') }}" alt="STJIT Graduation Day 2026-2027" class="w-100 grad-banner-img">
+            <div class="grad-banner-overlay d-flex flex-column justify-content-between p-3 p-md-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-warning text-dark px-3 py-2 fw-bold">
+                        <i class="bi bi-mortarboard-fill me-1"></i> Convocation Ceremony 2026–2027
+                    </span>
+                    <span class="badge bg-dark bg-opacity-75 text-white px-3 py-2">
+                        <i class="bi bi-arrows-fullscreen me-1"></i> Click to Zoom
+                    </span>
+                </div>
+                <div class="text-white">
+                    <h3 class="fw-bold mb-1" style="text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Annual Graduation Day &amp; Convocation Ceremony</h3>
+                    <p class="small text-white-50 mb-0" style="text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Celebrating the graduating batch of engineers in front of the grand STJIT campus portico</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ceremony Metrics Strip -->
+        <div class="card-body bg-light p-3 border-top">
+            <div class="row g-2 text-center">
+                <div class="col-6 col-md-3 border-end">
+                    <div class="fs-3 fw-bold text-primary">650+</div>
+                    <div class="text-secondary small fw-semibold">Graduates Conferred</div>
+                </div>
+                <div class="col-6 col-md-3 border-end">
+                    <div class="fs-3 fw-bold text-success">96.4%</div>
+                    <div class="text-secondary small fw-semibold">Placement Rate</div>
+                </div>
+                <div class="col-6 col-md-3 border-end">
+                    <div class="fs-3 fw-bold text-warning">18</div>
+                    <div class="text-secondary small fw-semibold">VTU Gold Medals &amp; Ranks</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="fs-3 fw-bold text-danger">45+</div>
+                    <div class="text-secondary small fw-semibold">Top MNC Recruiters</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Highlights Grid -->
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-award-fill text-warning fs-4"></i>
+                    <h6 class="fw-bold mb-0">Ceremonial Procession &amp; Robes</h6>
+                </div>
+                <p class="text-secondary small mb-0">
+                    Graduating engineers adorned in ceremonial black convocation gowns and distinctive royal blue STJIT stoles with faculty in academic regalia.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-megaphone-fill text-primary fs-4"></i>
+                    <h6 class="fw-bold mb-0">Director &amp; Presidential Keynote</h6>
+                </div>
+                <p class="text-secondary small mb-0">
+                    Inspiring convocation address encouraging engineers to pioneer ethical, high-impact societal solutions in software engineering, power systems, and automation.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 bg-white border rounded-4 shadow-sm h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-trophy-fill text-success fs-4"></i>
+                    <h6 class="fw-bold mb-0">Dean's Honor Roll &amp; Medals</h6>
+                </div>
+                <p class="text-secondary small mb-0">
+                    Conferring degrees and university ranks to top performers across Computer Science, Information Science, Electronics, Electrical, and Mechanical departments.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Modal for Graduation Day -->
+<div class="modal fade" id="gradLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-dark border-0 rounded-4 overflow-hidden">
+            <div class="modal-header border-0 py-2 px-3 text-white">
+                <h6 class="modal-title fw-bold">🎓 STJIT Graduation Day 2026–2027 • High Resolution View</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0 text-center bg-black">
+                <img src="{{ url_for('static', filename='images/graduation_day_2026_2027.jpg') }}" alt="Graduation Day Full View" class="img-fluid" style="max-height: 80vh; object-fit: contain;">
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
