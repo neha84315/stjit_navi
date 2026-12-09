@@ -254,8 +254,12 @@ def campus_status():
     })
 
 # ----------------------------------------------------------------------------
-# 11. Search Engine Indexing Routes (robots.txt & sitemap.xml)
+# 11. Search Engine Indexing & Verification Routes
 # ----------------------------------------------------------------------------
+@app.route("/google96bf0581726976cd.html")
+def google_site_verification():
+    return Response("google-site-verification: google96bf0581726976cd.html", mimetype="text/html")
+
 @app.route("/robots.txt")
 def robots_txt():
     base_url = request.url_root.rstrip("/")

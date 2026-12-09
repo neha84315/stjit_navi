@@ -106,6 +106,10 @@ class STJITNaviTestCase(unittest.TestCase):
         self.assertIn(b"qrCheckpointUrl", res_qr.data)
 
     def test_seo_routes(self):
+        res_verify = self.app.get("/google96bf0581726976cd.html")
+        self.assertEqual(res_verify.status_code, 200)
+        self.assertEqual(res_verify.data, b"google-site-verification: google96bf0581726976cd.html")
+
         res_robots = self.app.get("/robots.txt")
         self.assertEqual(res_robots.status_code, 200)
         self.assertIn(b"Sitemap:", res_robots.data)
